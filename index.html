@@ -1058,6 +1058,27 @@ function flavourDull(){
   (S.recipes||[]).forEach(r=>{ const f=F[r.name]; if(!f||keep.has(r.id)) return; r.ingredients=(r.ingredients||[]).concat(parseIng(f[0])); const st=(r.steps||[]).slice(); st.splice(Math.max(0,st.length-1),0,f[1]); r.steps=st; });
   S.flavourDull=true;
 }
+function purgeHated(){
+  if(S.purgeHated2) return;
+  const bad=new Set((S.recipes||[]).filter(r=>!FIXED_NAMES.includes(r.name)&&isHated(r)).map(r=>r.id));
+  const clean=pl=>{ Object.keys(pl||{}).forEach(d=>{ if(pl[d]&&bad.has(pl[d].recipeId)&&d!=='Fri'&&d!=='Sat'&&!pl[d].cooked) delete pl[d]; }); };
+  clean(S.plan); Object.keys(S.weekPlans||{}).forEach(k=>clean(S.weekPlans[k]));
+  const inUse=new Set([...Object.values(S.plan||{}),...Object.values(S.weekPlans||{}).flatMap(p=>Object.values(p||{}))].map(p=>p&&p.recipeId));
+  S.recipes=(S.recipes||[]).filter(r=>!bad.has(r.id)||inUse.has(r.id));
+  S.purgeHated2=true;
+}
+function codeWeek0712(){
+  if(S.code0712) return;
+  const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const NAMES=['Sizzling Beef Fajita Rice Pot','Hearty Beef Mince and Mash Skillet','Beef and broccoli rice stir-fry','Cajun King Prawn Tacos with Avocado','Chicken nuggets and chips','Pizza night','Beef bolognese with penne'];
+  let target;
+  if(S.weekKey==='w1'){ target=S.plan=S.plan||{}; } else { S.weekPlans=S.weekPlans||{}; S.weekPlans.w1=S.weekPlans.w1||{}; target=S.weekPlans.w1; }
+  NAMES.forEach((n,i)=>{
+    const r=(S.recipes||[]).find(x=>normN(x.name)===normN(n))||(S.recipes||[]).find(x=>fzm(x.name,n));
+    if(r && !(target[DN[i]]&&target[DN[i]].cooked)) target[DN[i]]={recipeId:r.id,cooked:false};
+  });
+  S.code0712=true;
+}
 function fixPop(){
   if(S.popFixed) return;
   const s=(S.stock||[]).find(x=>normN(x.name)==="pop");
@@ -1118,6 +1139,8 @@ function seedPantry(){
   addBatchG();
   renameDull();
   flavourDull();
+  purgeHated();
+  codeWeek0712();
   restoreW0();
   purgeSideSalad();
   fixLambMince();
@@ -1756,8 +1779,9 @@ function isMeatFish(r){
 }
 function isExcluded(r){
   if(FIXED_NAMES.includes(r.name)) return false;
-  return /lentil/i.test(r.name||'')||(r.ingredients||[]).some(i=>/lentil/i.test(i.name||''))||!isMeatFish(r);
+  return /lentil/i.test(r.name||'')||(r.ingredients||[]).some(i=>/lentil/i.test(i.name||''))||!isMeatFish(r)||isHated(r);
 }
+function isHated(r){ const txt=(r.name||'')+' '+(r.ingredients||[]).map(i=>i.name||'').join(' '); return /sesame|peanut|pak choi|leek|\bham\b|courgette|green bean|lemon|couscous|thai green|\bhash|baked bean|sandwich|toastie|baguette|ciabatta|pitta|\bsubs?\b|vegetarian|tofu|quorn|chickpea/i.test(txt); }
 function fixNoVeg(){
   if(S.noVeg) return;
   const bad=new Set((S.recipes||[]).filter(isExcluded).map(r=>r.id));
