@@ -138,10 +138,9 @@ tr.done td{text-decoration:line-through;color:var(--mut)}
 <header>
   <h1><span class="mark">HG</span><span class="word">Hello Groves</span><span class="tag">dinners for four, sorted</span></h1>
   <nav>
-    <button data-tab="stock" class="on">Stock</button>
-    <button data-tab="house">Household</button>
     <button data-tab="recipes">Recipes</button>
     <button data-tab="weekly">4 weekly</button>
+    <button data-tab="shop">Shopping</button>
     <button data-tab="budget">Budget</button>
   </nav>
   <div class="note" id="status" style="color:#fff;opacity:.85">Loading…</div>
@@ -179,7 +178,7 @@ const SEED={
 };
 
 let S=JSON.parse(JSON.stringify(SEED));
-let tab="stock", ref=null, timer=null, status="Loading…";
+let tab="weekly", ref=null, timer=null, status="Loading…";
 
 async function connect(){
   try{
@@ -1079,6 +1078,33 @@ function codeWeek0712(){
   });
   S.code0712=true;
 }
+function codeWeek0712b(){
+  if(S.code0712b) return;
+  const DN=['Mon','Tue','Wed'];
+  const NAMES=['Air Fryer Sausages with Pepper and Onion Mash','Smoky Chorizo and Roasted Pepper Penne','Cajun Chicken Penne in a Smoky Pepper Cream'];
+  let target;
+  if(S.weekKey==='w1'){ target=S.plan=S.plan||{}; } else { S.weekPlans=S.weekPlans||{}; S.weekPlans.w1=S.weekPlans.w1||{}; target=S.weekPlans.w1; }
+  NAMES.forEach((n,i)=>{
+    const r=(S.recipes||[]).find(x=>normN(x.name)===normN(n))||(S.recipes||[]).find(x=>fzm(x.name,n));
+    if(r && !(target[DN[i]]&&target[DN[i]].cooked)) target[DN[i]]={recipeId:r.id,cooked:false};
+  });
+  S.code0712b=true;
+}
+function clearStock(){
+  if(S.stockCleared) return;
+  S.stock=[];
+  S.stockCleared=true;
+}
+function standingBack(){
+  if(S.standingBack2) return;
+  S.stock=S.stock||[];
+  const L=[['unsmoked back bacon','pack',1,'Breakfast (weekend)'],['black pudding','each',1,'Breakfast (weekend)'],['cereal','bag',1,'Breakfast (weekday)'],['greek yoghurt','g',1000,'Dairy & Eggs'],['porridge oats','g',400,'Breakfast (weekday)'],['chocolate chips','g',200,'Sweet treats'],['banana','each',5,'Fruit'],['apples','each',6,'Fruit'],['multipack crisps','pack',1,'Sweet treats'],['pop','can',24,'Drinks']];
+  L.forEach(([name,unit,need,cat])=>{
+    const s=S.stock.find(x=>normN(x.name)===normN(name)&&normU(x.unit)===normU(unit));
+    if(s) s.need=need; else S.stock.push({id:uid0(),name,unit,qty:0,low:0,cat,need});
+  });
+  S.standingBack2=true;
+}
 function fixPop(){
   if(S.popFixed) return;
   const s=(S.stock||[]).find(x=>normN(x.name)==="pop");
@@ -1141,6 +1167,9 @@ function seedPantry(){
   flavourDull();
   purgeHated();
   codeWeek0712();
+  codeWeek0712b();
+  clearStock();
+  standingBack();
   restoreW0();
   purgeSideSalad();
   fixLambMince();
@@ -2216,7 +2245,7 @@ function totalBand(list){
   list.forEach(x=>{ const b=bandFor(x.name,x.buy,x.unit); if(b){ lo+=b.low; hi+=b.high; n++; } });
   return `${gbp(lo)} to ${gbp(hi)} (${n} of ${list.length} items priced)`;
 }
-const V={stock:vStock,house:vHouse,recipes:vRecipes,budget:vBudget,weekly:()=>weekView()};
+const V={stock:vStock,house:vHouse,recipes:vRecipes,budget:vBudget,weekly:()=>weekView(),shop:()=>{ const cur=S.weekKey||'w0'; const chips=['w0','w1','w2','w3'].map(w=>`<button class="${w===cur?'b':'s'}" data-a="week-pick" data-week="${w}">${weekLabel(w)}</button>`).join(' '); return `<div class="card"><p class="row">${chips}</p></div>${vShop()}`; }};
 function weekView(){
   const cur=S.weekKey||'w0';
   const chips=['w0','w1','w2','w3'].map(w=>`<button class="${w===cur?'b':'s'}" data-a="week-pick" data-week="${w}">${weekLabel(w)}</button>`).join(' ');
