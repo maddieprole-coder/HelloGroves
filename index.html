@@ -274,6 +274,40 @@ details.fold>*:last-child{margin-bottom:20px}
 .form-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .form input,.form textarea{width:100%;font-size:15px}
 .form .b{align-self:flex-start}
+/* recipe cards v3 */
+.rgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.rc{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;outline:none}
+.rc:hover,.rc:focus-visible{transform:translateY(-3px);box-shadow:0 16px 32px -16px rgba(40,35,20,.4)}
+.rc:focus-visible{box-shadow:0 0 0 3px var(--g)}
+.rc-art{--c:#cfd8cf;position:relative;height:132px;background:var(--c);background-image:radial-gradient(120% 90% at 20% 10%,rgba(255,255,255,.55),transparent 55%),radial-gradient(80% 60% at 90% 110%,rgba(0,0,0,.12),transparent 70%);display:grid;place-items:center;overflow:hidden}
+.rc-art svg{width:78px;height:78px;fill:rgba(255,255,255,.6);stroke:rgba(30,40,30,.75);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-6deg);filter:drop-shadow(0 6px 6px rgba(0,0,0,.12))}
+.rc-time,.rc-carb{position:absolute;bottom:10px;font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(255,253,248,.92);color:var(--ink)}
+.rc-time{left:10px}.rc-carb{right:10px;background:rgba(34,34,30,.72);color:#fff}
+.heart{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,253,248,.92);font-size:20px;line-height:1;cursor:pointer;color:#b44a3a;display:grid;place-items:center;transition:transform .12s}
+.heart:hover{transform:scale(1.1)}.heart.on{background:#b44a3a;color:#fff}
+.rc-body{display:flex;flex-direction:column;flex:1;padding:14px 16px 14px}
+.rc-name{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:19px;line-height:1.2;margin:0 0 6px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc-ing{margin:0 0 12px;font-size:13px;line-height:1.45;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px dashed var(--line)}
+.rc-price{font-weight:700;font-size:15px;white-space:nowrap}.rc-price small{font-weight:500;color:var(--mut);font-size:12px}
+.hist{font-size:12px;font-weight:600;color:var(--mut);text-align:right}
+.hist.new{color:var(--g)}.hist.soon{color:#8a6a12}
+.meta .hist{display:inline-block;margin-left:4px}
+.pill-sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
+.fav-pill.on{background:#b44a3a;border-color:#b44a3a}
+.fav-btn{margin-top:12px;border:1.5px solid #e6c9c2;background:#fff;color:#b44a3a;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.fav-btn.on{background:#b44a3a;border-color:#b44a3a;color:#fff}
+@media (max-width:720px){
+  .rgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .rc-art{height:96px}.rc-art svg{width:56px;height:56px}
+  .rc-carb{display:none}
+  .heart{width:32px;height:32px;font-size:17px;top:8px;right:8px}
+  .rc-body{padding:10px 12px 12px}
+  .rc-name{font-size:16px}
+  .rc-ing{display:none}
+  .rc-foot{flex-direction:column;align-items:flex-start;gap:2px}
+  .hist{text-align:left}
+}
 /* modal */
 #modal .backdrop{position:fixed;inset:0;z-index:50;background:rgba(25,30,25,.45);display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .15s}
 .sheet{position:relative;background:var(--paper);border-radius:22px;width:min(760px,100%);max-height:calc(100vh - 48px);overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);animation:rise .2s}
@@ -351,15 +385,11 @@ body.modal-open{overflow:hidden}
   .ib{padding:6px 10px;font-size:13px}
   .fixed-pill{padding:6px 10px;font-size:12.5px}
   .dacts{gap:5px}
-  .rc-name{min-height:0}
   .thumb{width:50px;height:50px}
   .plus{width:50px;height:50px}
   .dtitle{font-size:15px}
   .rgrid{grid-template-columns:1fr 1fr;gap:10px}
   .thumb.big{height:84px}
-  .rc-body{padding:10px 12px}
-  .rc-name{font-size:14px}
-  .rc .chip:nth-child(n+3){display:none}
   #modal .backdrop{align-items:flex-end;padding:0}
   .sheet{border-radius:22px 22px 0 0;max-height:92vh;width:100%}
   .m-body{padding:18px 18px 28px}
@@ -443,7 +473,7 @@ async function connect(){
   }
   render();
   addMissingStarters();
-  const nBefore=S.recipes.length; dropBinned(); applyDinnerRules(); tidyGarlicSteps(); if(S.recipes.length!==nBefore||S.rulesV1) save();
+  const nBefore=S.recipes.length; dropBinned(); applyDinnerRules(); tidyGarlicSteps(); datePlans(); if(S.recipes.length!==nBefore||S.rulesV1) save();
   render();
 }
 
@@ -1634,7 +1664,31 @@ function allPlans(){
   const other=(S.weekKey==='next')?'this':'next';
   return [S.plan||{}, S.weekPlans[other]||{}];
 }
-function priorPlans(k){ const order=['w0','w1','w2','w3']; const i=order.indexOf(k); return i<=0?[]:order.slice(0,i).map(x=>planFor(x)); }
+/* Weeks are stored by their real Monday ("d2026-12-07"), so a plan stays with its dates and past weeks are kept */
+function mondayOf(d){ const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()); t.setDate(t.getDate()-((t.getDay()+6)%7)); return t; }
+function dkey(d){ return 'd'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function keyAt(off){ const m=mondayOf(new Date()); m.setDate(m.getDate()+7*off); return dkey(m); }
+function weekOffset(k){ return Math.round((weekStart(k)-mondayOf(new Date()))/(7*864e5)); }
+function priorPlans(k){ const n=weekOffset(k); const out=[]; for(let i=0;i<n;i++) out.push(planFor(keyAt(i))); return out; }
+function datePlans(){
+  S.weekPlans=S.weekPlans||{}; S.shopDone=S.shopDone||{};
+  if(!S.datedWeeks){
+    const cur=S.weekKey||'w0';
+    S.weekPlans[cur]=S.plan||{};
+    const legacy={this:0,next:1,w0:0,w1:1,w2:2,w3:3};
+    Object.keys(legacy).forEach(k=>{
+      const nk=keyAt(legacy[k]);
+      if(S.weekPlans[k]){ if(!S.weekPlans[nk]||!Object.keys(S.weekPlans[nk]).length) S.weekPlans[nk]=S.weekPlans[k]; delete S.weekPlans[k]; }
+      if(S.shopDone[k]){ if(!S.shopDone[nk]) S.shopDone[nk]=S.shopDone[k]; delete S.shopDone[k]; }
+    });
+    S.weekKey=keyAt(legacy[cur]!==undefined?legacy[cur]:0);
+    S.plan=S.weekPlans[S.weekKey]=S.weekPlans[S.weekKey]||{};
+    S.datedWeeks=true;
+  }
+  // open on this week if the saved week has scrolled out of the tabs
+  const off=weekOffset(S.weekKey);
+  if(!/^d/.test(S.weekKey)||off<-1||off>3) switchWeek(keyAt(0));
+}
 function fz(s){ return String(s||"").toLowerCase().replace(/chili/g,"chilli").replace(/[^a-z ]/g," ").replace(/\b([a-z]{3,})s\b/g,"$1").replace(/\s+/g," ").trim(); }
 function fzm(a,b){ const x=fz(a), y=fz(b); if(!x||!y) return false; if(x===y) return true; const s=x.length<=y.length?x:y, l=x.length<=y.length?y:x; return s.length>=6 && l.includes(s); }
 function shopping(PLAN,PRIOR){
@@ -1787,8 +1841,7 @@ function vShop(){
   return vShopOne(S.weekKey||'w0');
 }
 function weekLabel(k){
-  const t=new Date(); const dow=(t.getDay()+6)%7;
-  const m=new Date(t.getFullYear(),t.getMonth(),t.getDate()-dow+(7*(parseInt(String(k).replace(/\D/g,''),10)||0)));
+  const m=weekStart(k);
   return 'w/c '+String(m.getDate()).padStart(2,'0')+'/'+String(m.getMonth()+1).padStart(2,'0');
 }
 function planFor(k){ return k===(S.weekKey||'this')?S.plan:((S.weekPlans||{})[k]||{}); }
@@ -2169,7 +2222,7 @@ function generateWeek(){
     ...(S.history||[]).filter(h=>h.date>=cutoff).map(h=>h.recipeId),
     ...(S.recentPicks||[]).filter(h=>h.date>=cutoff).map(h=>h.recipeId),
     ...Object.values(S.plan||{}).map(p=>p&&p.recipeId),
-    ...Object.values(S.weekPlans||{}).flatMap(pl=>Object.values(pl||{}).map(p=>p&&p.recipeId))
+    ...Object.entries(S.weekPlans||{}).filter(([k])=>Math.abs(weekOffset(k))<=3).flatMap(([,pl])=>Object.values(pl||{}).map(p=>p&&p.recipeId))
   ].filter(Boolean));
   const basePool=S.recipes.filter(r=>!used.has(r.id)&&!ruleBreaks(r).length&&!(r.carb==="Bread"&&isSandwich(r))&&!FIXED_NAMES.includes(r.name)&&!isReadyMeal(r)&&!isExcluded(r)&&!(r.ingredients||[]).some(i=>/leek|\bham\b|pak choi/i.test(i.name)));
   const freshPool=basePool.filter(r=>!recent.has(r.id));
@@ -2574,7 +2627,7 @@ function totalBand(list){
 
 /* ================= UI v2 ================= */
 const CARB_STYLE={Pasta:["#f2c94c","pot"],Rice:["#9cc3ad","bowl"],Potato:["#e3a26f","pan"],Noodles:["#e08a5b","bowl"],Wrap:["#d9b77e","plate"],Bread:["#d9b77e","plate"]};
-const WEEK_KEYS=['w0','w1','w2','w3'];
+const weekKeys=()=>[-1,0,1,2,3].map(keyAt);
 const FIXED_DAYS={Fri:"Chicken nuggets and chips",Sat:"Pizza night"};
 const recipeById=id=>S.recipes.find(x=>x.id===id);
 function thumb(r,cls){ const [c,i]=CARB_STYLE[r&&r.carb]||["#cfd8cf","spoon"]; return `<div class="thumb ${cls||''}" style="--c:${c}">${iconSvg(i)}</div>`; }
@@ -2582,11 +2635,16 @@ function rMeta(r){
   const per=r.servings>0?r.cost/r.servings:0;
   return `<span class="chip">${(Number(r.prep)||0)+(Number(r.cook)||0)} min</span><span class="chip">${esc(r.carb||'')}</span>${/air/i.test(r.method||'')?'<span class="chip">Air fryer</span>':''}<span class="chip">${gbp(per)} a head</span>`;
 }
-function weekStart(k){ const t=new Date(); const dow=(t.getDay()+6)%7; return new Date(t.getFullYear(),t.getMonth(),t.getDate()-dow+7*(parseInt(String(k).replace(/\D/g,''),10)||0)); }
-function weekName(k){ return {w0:"This week",w1:"Next week"}[k]||("In "+String(k).replace(/\D/g,'')+" weeks"); }
+function weekStart(k){
+  const m=/^d(\d{4})-(\d\d)-(\d\d)$/.exec(String(k||''));
+  if(m) return new Date(+m[1],+m[2]-1,+m[3]);
+  const off={this:0,next:1}[k]??(parseInt(String(k).replace(/\D/g,''),10)||0);
+  const t=mondayOf(new Date()); t.setDate(t.getDate()+7*off); return t;
+}
+function weekName(k){ const n=weekOffset(k); return n===0?"This week":n===1?"Next week":n===-1?"Last week":n<0?`${-n} weeks ago`:`In ${n} weeks`; }
 function weekTabs(){
-  const cur=S.weekKey||'w0';
-  return `<div class="wtabs">${WEEK_KEYS.map(w=>`<button class="${w===cur?'on':''}" data-a="week-pick" data-week="${w}"><b>${weekName(w)}</b><span>${weekLabel(w)}</span></button>`).join("")}</div>`;
+  const cur=S.weekKey||keyAt(0);
+  return `<div class="wtabs">${weekKeys().map(w=>`<button class="${w===cur?'on':''}" data-a="week-pick" data-week="${w}"><b>${weekName(w)}</b><span>${weekLabel(w)}</span></button>`).join("")}</div>`;
 }
 function plannedRecipes(PL){ return DAYS.map(d=>recipeById(((PL||S.plan)[d]||{}).recipeId)).filter(Boolean); }
 
@@ -2635,20 +2693,54 @@ function swapDay(d){
   S.recentPicks=(S.recentPicks||[]).concat([{recipeId:pick.id,date:new Date().toISOString().slice(0,10)}]);
 }
 
+/* ---- History and favourites ---- */
+function recipeHistory(){
+  // every week you've planned, by real date, plus anything marked cooked
+  const H={}; const add=(id,date,day)=>{ if(!id) return; const h=H[id]=H[id]||{weeks:new Set(),last:null,next:null}; h.weeks.add(date.getTime());
+    const today=new Date(); today.setHours(0,0,0,0);
+    if(date<=today){ if(!h.last||date>h.last) h.last=date; } else { if(!h.next||date<h.next) h.next={date,day}; } };
+  const all=Object.assign({},S.weekPlans||{}); if(S.weekKey) all[S.weekKey]=S.plan||{};
+  Object.entries(all).forEach(([k,pl])=>{ if(!/^d/.test(k)) return; const ws=weekStart(k); Object.entries(pl||{}).forEach(([d,p])=>{ const i=DAYS.indexOf(d); if(i<0||!p) return; const dt=new Date(ws); dt.setDate(dt.getDate()+i); add(p.recipeId,dt,d); }); });
+  (S.history||[]).forEach(h=>{ const [y,m,d]=String(h.date).split('-').map(Number); if(y) add(h.recipeId,new Date(y,m-1,d)); });
+  return H;
+}
+const isFav=r=>(S.favs||[]).includes(normN(r.name));
+function ago(d){ const days=Math.round((mondayOf(new Date())-mondayOf(d))/864e5); if(days<=0) return "this week"; if(days===7) return "last week"; if(days<28) return `${days/7} weeks ago`; return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
+function historyLine(h){
+  if(!h) return `<span class="hist new">New to you</span>`;
+  if(h.next&&weekOffset(dkey(mondayOf(h.next.date)))<=1) return `<span class="hist soon">On the plan ${h.next.date.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})}</span>`;
+  const n=[...h.weeks].filter(t=>t<=Date.now()).length;
+  return h.last?`<span class="hist">Had ${n>1?n+' times':'once'} · ${ago(h.last)}</span>`:`<span class="hist soon">Planned</span>`;
+}
+function keyIngredients(r){
+  const skip=/oil|salt|pepper$|black pepper|granules|stock|water|seasoning|spice|paprika|cumin|oregano|thyme|rosemary|chilli flakes|sugar|vinegar|butter|flour|cornflour/i;
+  return (r.ingredients||[]).map(i=>i.name).filter(n=>!skip.test(n)).slice(0,4).map(n=>n.charAt(0).toUpperCase()+n.slice(1)).join(' · ');
+}
+
 /* ---- Recipes ---- */
 function vRecipes(){
   if(reviewing) return vReview();
   const sorted=[...S.recipes].sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   const carbsList=[...new Set(S.recipes.map(r=>r.carb).filter(Boolean))].sort();
+  const H=recipeHistory();
   const cards=sorted.map(r=>{
     const hay=esc(norm(r.name+' '+(r.carb||'')+' '+(r.ingredients||[]).map(i=>i.name).join(' ')));
-    return `<button class="rc rcard" data-a="open-recipe" data-id="${r.id}" data-hay="${hay}" data-carb="${esc(r.carb||'')}">${thumb(r,'big')}<span class="rc-body"><span class="rc-name">${esc(r.name)}</span><span class="meta">${rMeta(r)}</span></span></button>`;
+    const [c,ic]=CARB_STYLE[r.carb]||["#cfd8cf","spoon"];
+    const fav=isFav(r), h=H[r.id];
+    const per=r.servings>0?r.cost/r.servings:0;
+    return `<article class="rc rcard" tabindex="0" role="button" aria-label="${esc(r.name)}" data-a="open-recipe" data-id="${r.id}" data-hay="${hay}" data-carb="${esc(r.carb||'')}" data-fav="${fav?1:''}" data-had="${h&&h.last?1:''}">
+      <div class="rc-art" style="--c:${c}">${iconSvg(ic)}<span class="rc-time">${(Number(r.prep)||0)+(Number(r.cook)||0)} min</span><span class="rc-carb">${esc(r.carb||'')}${/air/i.test(r.method||'')?' · Air fryer':''}</span></div>
+      <button class="heart${fav?' on':''}" data-a="fav" data-id="${r.id}" aria-pressed="${fav}" aria-label="${fav?'Remove from':'Add to'} favourites">${fav?'♥':'♡'}</button>
+      <div class="rc-body"><h3 class="rc-name">${esc(r.name)}</h3><p class="rc-ing">${esc(keyIngredients(r))}</p>
+        <div class="rc-foot"><span class="rc-price">${gbp(per)}<small> a head</small></span>${historyLine(h)}</div></div>
+    </article>`;
   }).join("");
+  const nFav=S.recipes.filter(isFav).length;
   const unsorted=S.recipes.filter(r=>!(S.keptRecipes||[]).includes(normN(r.name))).length;
   const bin=S.recipeBin||[];
   return `<div class="rtop">
     <div class="search"><input id="rq" type="search" placeholder="Search ${S.recipes.length} recipes or an ingredient…" value="${esc(recipeQuery)}"></div>
-    <div class="carbs">${['',...carbsList].map(c=>`<button class="pill${c===recipeCarb?' on':''}" data-a="rcarb" data-carb="${esc(c)}">${c?esc(c):'All'}</button>`).join("")}</div>
+    <div class="carbs"><button class="pill${!recipeCarb?' on':''}" data-a="rcarb" data-carb="">All</button><button class="pill fav-pill${recipeCarb==='@fav'?' on':''}" data-a="rcarb" data-carb="@fav">♥ Favourites${nFav?` (${nFav})`:''}</button><button class="pill${recipeCarb==='@new'?' on':''}" data-a="rcarb" data-carb="@new">Not had yet</button><span class="pill-sep"></span>${carbsList.map(c=>`<button class="pill${c===recipeCarb?' on':''}" data-a="rcarb" data-carb="${esc(c)}">${esc(c)}</button>`).join("")}</div>
     <div class="rbar"><span class="muted" id="rcount"></span><span><button class="d" id="rdelshown" data-a="rec-del-shown" style="display:none"></button>
       <button class="s" data-a="rv-start">${unsorted&&unsorted<S.recipes.length?'Carry on sorting':'Sort through recipes'}</button></span></div>
   </div>
@@ -2673,7 +2765,8 @@ function vModal(){
     const steps=(r.steps||[]).length?`<h3>Method</h3><ol class="steps">${r.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:'';
     const onDays=DAYS.filter(d=>(S.plan[d]||{}).recipeId===r.id);
     inner=`<div class="m-head" style="--c:${(CARB_STYLE[r.carb]||['#cfd8cf'])[0]}">${thumb(r,'hero')}<button class="m-x" data-a="modal-close" aria-label="Close">×</button></div>
-      <div class="m-body"><p class="kick">${esc(r.method||'')} · serves ${r.servings||4}${r.nut?' · '+esc(r.nut):''}</p><h2>${esc(r.name)}</h2><p class="meta">${rMeta(r)}<span class="chip">${gbp(r.cost)} total</span></p>
+      <div class="m-body"><p class="kick">${esc(r.method||'')} · serves ${r.servings||4}${r.nut?' · '+esc(r.nut):''}</p><h2>${esc(r.name)}</h2><p class="meta">${rMeta(r)}<span class="chip">${gbp(r.cost)} total</span>${historyLine(recipeHistory()[r.id])}</p>
+      <button class="fav-btn${isFav(r)?' on':''}" data-a="fav" data-id="${r.id}">${isFav(r)?'♥ In favourites':'♡ Add to favourites'}</button>
       <div class="m-cols"><div><h3>Ingredients</h3><ul class="ing">${r.ingredients.map(i=>`<li><span>${esc(i.name)}</span><span>${i.qty} ${esc(i.unit)}</span></li>`).join("")}</ul></div><div>${steps}</div></div>
       <div class="m-plan"><h3>${onDays.length?`On the plan for ${onDays.join(', ')}`:`Put it on ${weekName(S.weekKey||'w0').toLowerCase()}`}</h3><div class="daypick">${DAYS.map(d=>{ const o=recipeById((S.plan[d]||{}).recipeId); return `<button class="${onDays.includes(d)?'on':''}" data-a="plan-put" data-day="${d}" data-id="${r.id}" title="${o?'Replaces '+esc(o.name):'Empty'}"><b>${d}</b><span>${o?(o.id===r.id?'✓':'swap'):'free'}</span></button>`; }).join("")}</div></div>
       <p class="m-foot"><button class="d" data-a="rec-del" data-id="${r.id}">Remove from my recipes</button></p></div>`;
@@ -2743,11 +2836,12 @@ function filterRecipes(){
   const g=document.getElementById("rgrid"); if(!g) return;
   const words=norm(recipeQuery).split(/\s+/).filter(Boolean);
   let n=0; const cards=g.querySelectorAll(".rcard");
-  cards.forEach(c=>{ const ok=words.every(w=>c.dataset.hay.includes(w))&&(!recipeCarb||c.dataset.carb===recipeCarb); c.style.display=ok?"":"none"; if(ok) n++; });
+  cards.forEach(c=>{ const ok=words.every(w=>c.dataset.hay.includes(w))&&(!recipeCarb||(recipeCarb==='@fav'?c.dataset.fav:recipeCarb==='@new'?!c.dataset.had:c.dataset.carb===recipeCarb)); c.style.display=ok?"":"none"; if(ok) n++; });
   const el=document.getElementById("rcount"); if(el) el.textContent=n===cards.length?`${n} recipes`:`${n} of ${cards.length} recipes`;
   const bd=document.getElementById("rdelshown"); if(bd){ const on=(words.length||recipeCarb)&&n>0; bd.style.display=on?"":"none"; bd.textContent=`Remove these ${n}`; }
 }
 document.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("article.rcard")){ e.preventDefault(); e.target.click(); return; }
   if(e.key==="Escape"&&modal){ modal=null; render(); return; }
   if(!reviewing||tab!=="recipes"||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   const k={ArrowLeft:"rv-no",ArrowRight:"rv-yes"}[e.key]; if(!k) return;
@@ -2767,6 +2861,7 @@ document.addEventListener("click",e=>{
   if(a==="confirm-yes"){ const f=modal&&modal.fn; modal=null; if(f) f(); save(); render(); return; }
   if(a==="open-recipe"){ modal={type:"recipe",id}; render(); return; }
   if(a==="pick-day"){ modal={type:"pick",day:t.dataset.day}; render(); return; }
+  if(a==="fav"){ e.stopPropagation(); const r=recipeById(id); if(!r) return; S.favs=S.favs||[]; const k=normN(r.name); if(S.favs.includes(k)) S.favs=S.favs.filter(x=>x!==k); else { S.favs.push(k); note(`${r.name} added to favourites.`); } save(); render(); return; }
   if(a==="rcarb"){ recipeCarb=t.dataset.carb||""; document.querySelectorAll(".carbs .pill").forEach(b=>b.classList.toggle("on",b===t)); filterRecipes(); return; }
   switch(a){
     case "stock-inc":
