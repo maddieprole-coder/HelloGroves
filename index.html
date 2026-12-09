@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hello Groves</title>
+<meta name="claude:search" content="A weekly family dinner planner for four. Plan each day from a recipe library, swap in random dinners that fit house rules, view recipe cards with ingredients and method, and tick off a shopping list grouped by aisle with shelf-price estimates. Like a home meal-kit planner.">
 <style>
 :root{--g:#2F5D50;--g2:#e8f0ec;--ink:#1d1d1b;--mut:#666;--line:#d9d9d4;--warn:#b24a2b;--bg:#fafaf7}
 *{box-sizing:border-box}
@@ -322,6 +323,9 @@ body.modal-open{overflow:hidden}
 .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important}
 .card h2{color:var(--g)}
 .grid .card .big{font-family:Georgia,serif;font-size:28px;font-weight:400;color:var(--g)}
+.sheet.small{width:min(440px,100%)}
+.sheet.small h2{font-size:22px!important;padding-right:0}
+.m-btns{display:flex;gap:10px;margin:18px 0 0}
 /* toast */
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:calc(100vw - 32px)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -2673,6 +2677,8 @@ function vModal(){
       <div class="m-cols"><div><h3>Ingredients</h3><ul class="ing">${r.ingredients.map(i=>`<li><span>${esc(i.name)}</span><span>${i.qty} ${esc(i.unit)}</span></li>`).join("")}</ul></div><div>${steps}</div></div>
       <div class="m-plan"><h3>${onDays.length?`On the plan for ${onDays.join(', ')}`:`Put it on ${weekName(S.weekKey||'w0').toLowerCase()}`}</h3><div class="daypick">${DAYS.map(d=>{ const o=recipeById((S.plan[d]||{}).recipeId); return `<button class="${onDays.includes(d)?'on':''}" data-a="plan-put" data-day="${d}" data-id="${r.id}" title="${o?'Replaces '+esc(o.name):'Empty'}"><b>${d}</b><span>${o?(o.id===r.id?'✓':'swap'):'free'}</span></button>`; }).join("")}</div></div>
       <p class="m-foot"><button class="d" data-a="rec-del" data-id="${r.id}">Remove from my recipes</button></p></div>`;
+  }else if(modal.type==="confirm"){
+    return `<div class="backdrop" data-a="modal-close"><div class="sheet small" role="alertdialog" aria-modal="true"><div class="m-body"><h2>${esc(modal.msg)}</h2><p class="muted">${esc(modal.sub||"")}</p><p class="m-btns"><button class="b" data-a="confirm-yes">${esc(modal.yes)}</button><button class="s" data-a="modal-close">Cancel</button></p></div></div></div>`;
   }else if(modal.type==="pick"){
     const d=modal.day;
     const ok=[...S.recipes].filter(r=>!ruleBreaks(r).length||r.allowed).sort((a,b)=>a.name.localeCompare(b.name));
@@ -2724,6 +2730,7 @@ function render(){
   filterRecipes();
   paintStatus();
 }
+function ask(msg,sub,yes,fn){ modal={type:"confirm",msg,sub,yes,fn}; render(); }
 let toastTimer=null;
 function toast(msg){
   const el=document.getElementById("toast"); if(!el||!msg) return;
@@ -2757,6 +2764,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.tab){ tab=t.dataset.tab; reviewing=false; modal=null; render(); window.scrollTo(0,0); return; }
   const a=t.dataset.a, id=t.dataset.id;
   if(a==="modal-close"){ if(t.classList.contains("backdrop")&&e.target!==t) return; modal=null; render(); return; }
+  if(a==="confirm-yes"){ const f=modal&&modal.fn; modal=null; if(f) f(); save(); render(); return; }
   if(a==="open-recipe"){ modal={type:"recipe",id}; render(); return; }
   if(a==="pick-day"){ modal={type:"pick",day:t.dataset.day}; render(); return; }
   if(a==="rcarb"){ recipeCarb=t.dataset.carb||""; document.querySelectorAll(".carbs .pill").forEach(b=>b.classList.toggle("on",b===t)); filterRecipes(); return; }
@@ -2791,19 +2799,15 @@ document.addEventListener("click",e=>{
     }
     case "rec-del": {
       const r=S.recipes.find(x=>x.id===id);
-      if(r&&!confirm(`Remove ${r.name} from your recipes? You can bring it back later.`)) return;
-      binRecipes([id]); modal=null;
-      if(r) note(`Removed ${r.name}. It won't come back unless you restore it.`);
-      break;
+      if(!r) return;
+      ask(`Remove ${r.name} from your recipes?`,"You can bring it back from Removed recipes at the bottom of the Recipes tab.","Remove",()=>{ binRecipes([r.id]); note(`Removed ${r.name}.`); });
+      return;
     }
     case "rec-del-shown": {
       const ids=[...document.querySelectorAll("#rgrid .rcard")].filter(c=>c.style.display!=="none").map(c=>c.dataset.id);
       if(!ids.length) return;
-      if(!confirm(`Remove all ${ids.length} recipes shown? You can restore them from the bottom of this page.`)) return;
-      binRecipes(ids);
-      note(`Removed ${ids.length} recipe${ids.length===1?'':'s'}.`);
-      recipeQuery=""; recipeCarb="";
-      break;
+      ask(`Remove all ${ids.length} recipes shown?`,"You can bring them back from Removed recipes at the bottom of the Recipes tab.","Remove them",()=>{ binRecipes(ids); note(`Removed ${ids.length} recipe${ids.length===1?'':'s'}.`); recipeQuery=""; recipeCarb=""; });
+      return;
     }
     case "rv-start": reviewing=true; if(!S.recipes.some(r=>!(S.keptRecipes||[]).includes(normN(r.name)))) S.keptRecipes=[]; break;
     case "rv-stop": reviewing=false; break;
@@ -2862,7 +2866,7 @@ document.addEventListener("click",e=>{
     case "week-pick": switchWeek(t.dataset.week); break;
     case "week-this": switchWeek('this'); break;
     case "week-next": switchWeek('next'); break;
-    case "plan-clear": if(!confirm("Clear every dinner from this week? Cooked days are kept.")) return; Object.keys(S.plan).forEach(d=>{ if(!S.plan[d].cooked) delete S.plan[d]; }); break;
+    case "plan-clear": ask("Clear this week's dinners?","Days you've already cooked are kept.","Clear week",()=>{ Object.keys(S.plan).forEach(d=>{ if(!S.plan[d].cooked) delete S.plan[d]; }); }); return;
     case "shop-all": {
       S.bought=S.bought||{}; S.boughtMeta=S.boughtMeta||{}; S.stock=S.stock||[];
       shopping(planFor(t.dataset.week),priorPlans(t.dataset.week)).forEach(x=>{
