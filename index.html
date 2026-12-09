@@ -1343,7 +1343,8 @@ const RULES=[
   ["Baked beans", r=>/baked bean|sausage and bean|bean fry/i.test(rText(r))],
   ["Contains nuts", r=>/cashew|almond|walnut|pistachio|pine ?nut|hazelnut|pecan|macadamia|satay|praline|nut butter/i.test(rText(r))||(r.ingredients||[]).some(i=>/pesto/i.test(i.name||"")&&!/nut-free/i.test(i.name||""))],
   ["Ready meal", r=>isReadyMeal(r)],
-  ["Doesn't reheat well", r=>/carbonara|fried egg|poached egg|salad\b/i.test(r.name||"")]
+  ["Doesn't reheat well", r=>/fried egg|poached egg|salad\b/i.test(r.name||"")],
+  ["You binned it", r=>/^(chicken and bacon potato cakes|chilli stuffed jacket potatoes)$/i.test(String(r.name||"").trim())]
 ];
 function rText(r){ return (r.name||"")+" | "+(r.ingredients||[]).map(i=>i.name||"").join(" | "); }
 function ruleBreaks(r){ if(FIXED_NAMES.includes(r.name)||r.allowed) return []; return RULES.filter(([,f])=>{ try{ return f(r); }catch(e){ return false; } }).map(([why])=>why); }
@@ -1356,6 +1357,17 @@ function applyDinnerRules(){
   });
   // pesto must always be bought nut-free
   (S.recipes||[]).forEach(r=>(r.ingredients||[]).forEach(i=>{ if(/pesto/i.test(i.name||"")&&!/nut-free/i.test(i.name)) i.name="nut-free "+i.name.replace(/^green /i,""); }));
+  if(S.rulesV1&&!S.rulesV2){
+    // carbonara is fine: bring back any that were only removed for reheating
+    S.recipeBin=(S.recipeBin||[]).filter(r=>{
+      if(/carbonara/i.test(r.name||"")&&r.removedWhy==="Doesn't reheat well"&&!ruleBreaks(r).length){ delete r.removedWhy; if(!S.recipes.some(x=>normN(x.name)===normN(r.name))) S.recipes.push(r); return false; }
+      return true;
+    });
+    const out=(S.recipes||[]).filter(r=>ruleBreaks(r).includes("You binned it")&&!inAnyPlan(r.id));
+    out.forEach(r=>{ r.removedWhy="You binned it"; });
+    binRecipes(out.map(r=>r.id));
+  }
+  S.rulesV2=true;
   if(S.rulesV1) return;
   const out=(S.recipes||[]).filter(r=>ruleBreaks(r).length&&!inAnyPlan(r.id));
   out.forEach(r=>{ r.removedWhy=ruleBreaks(r).join(", "); });
