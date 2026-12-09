@@ -132,20 +132,258 @@ button.s:hover{border-color:#c9704a;color:#c9704a}
 tr.sec td{color:#c9704a}
 @media (max-width:640px){ header{padding:16px 14px} header h1 .word{font-size:26px} .mark{width:40px;height:40px;font-size:14px} }
 tr.done td{text-decoration:line-through;color:var(--mut)}
+/* usability pass */
+header #status{color:#e6d6b0!important;font-style:normal}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.chips .s,.chips .b{padding:7px 14px}
+.card.weeks{padding:14px 18px}
+.rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}
+.rhead strong{flex:1;line-height:1.3}
+.rhead .d{flex:none;padding-top:2px}
+.ing{list-style:none;padding:0;margin:12px 0 0;font-size:13.5px}
+.ing li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dotted var(--line)}
+.ing li:last-child{border-bottom:0}
+.ing li span:last-child{color:var(--mut);white-space:nowrap}
+.rtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.rtools input{flex:1;min-width:200px}
+.rtools .muted{margin-left:auto}
+.rv-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.rv{max-width:560px;margin:0 auto}
+.rv-bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.rv-bar div{height:100%;background:#e9b949;transition:width .2s}
+.rv .kick{margin:18px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.rv-name{font-size:28px!important;line-height:1.15;margin-bottom:8px!important}
+.rv details{margin-top:14px}.rv summary{cursor:pointer}
+.rv-steps{padding-left:20px;font-size:13.5px;line-height:1.5}
+.rv-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.rv-btns button{font:inherit;font-size:17px;font-weight:600;padding:16px;border-radius:14px;cursor:pointer;border:2px solid}
+.rv-btns span{opacity:.5;font-weight:400;margin-left:4px}
+.rv-no{background:#fff;color:#a4482a;border-color:#e3c3b6}.rv-no:hover{background:#fbefe9}
+.rv-yes{background:#2f5d50;color:#fff;border-color:#2f5d50}.rv-yes:hover{background:#264c41}
+button.d[disabled]{opacity:.35;cursor:default}
+@media (max-width:640px){ .rv-btns span{display:none} .rv-name{font-size:24px!important} }
+tr.total td{font-weight:600;border-top:1px solid var(--line)}
+@media (max-width:640px){
+  .chips{flex-direction:row;align-items:center}
+  .chips .s,.chips .b{width:auto!important}
+  .plan table,.plan tbody{display:block}
+  .plan thead{display:none}
+  .plan tr{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .plan tr:last-child{border-bottom:0}
+  .plan td{border:0;padding:0}
+  .plan td:first-child{grid-column:1/-1}
+  .plan td select{width:100%}
+  .plan tr.total{display:flex;gap:12px;align-items:baseline}
+  .plan tr.total td:nth-child(2){flex:1;font-weight:400;color:var(--mut)}
+  .plan tr.total td:last-child{display:none}
+  .rtools .muted{margin-left:0}
+}
+/* ================= UI v2 ================= */
+:root{--g:#2f5d50;--g-d:#244a40;--cream:#f6efe1;--paper:#fffdf8;--ink:#22221e;--mut:#7d786c;--line:#e8e0cf;--mustard:#e9b949;--terra:#c9704a;--r:18px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:15px}
+header{padding:14px 28px!important;gap:14px}
+header h1 .word{font-size:26px!important}
+.mark{width:40px!important;height:40px!important;font-size:14px!important}
+nav{display:flex;gap:4px;background:rgba(0,0,0,.14);padding:4px;border-radius:999px}
+nav button{display:flex;align-items:center;gap:7px;margin:0!important;padding:8px 16px!important;font-size:14.5px!important;font-weight:600;color:#f6efe1!important}
+nav button .ni{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:var(--cream)!important;color:var(--g)!important}
+header #status{font-size:12px}
+main{max-width:1080px;padding:22px 24px 60px}
+main::before{display:none}
+h2{font-family:Georgia,"Times New Roman",serif}
+.kick{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.center{text-align:center}
+.chip{display:inline-block;font-size:12px;line-height:1;padding:5px 8px;border-radius:999px;background:#f3ecdd;color:#5c574c;margin:0 4px 4px 0;font-style:normal;white-space:nowrap}
+.meta{display:block;margin-top:6px}
+button.s{padding:8px 14px!important;font-size:14px!important;font-weight:600}
+button.b{font-weight:600}
+.big-b{padding:13px 22px!important;font-size:16px!important}
+.done-pill,.fixed-pill{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#e3efe8;color:var(--g)}
+.fixed-pill{background:#fbf0d3;color:#8a6a12}
+/* week tabs */
+.wtabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.wtabs button{flex:1 0 auto;min-width:120px;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;font:inherit;color:var(--ink)}
+.wtabs button b{display:block;font-size:14.5px}
+.wtabs button span{font-size:12.5px;color:var(--mut)}
+.wtabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+.wtabs button.on span{color:#cfe2d8}
+/* hero */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;background:var(--g);color:#fff;border-radius:var(--r);padding:24px 26px;margin-bottom:16px}
+.hero .kick{color:var(--mustard)}
+.hero h2{color:#fff!important;font-size:30px!important;margin:0 0 10px!important;line-height:1.1}
+.hero-stats{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;color:#d7e6de;font-size:14px}
+.hero-stats b{color:#fff;font-size:15px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hero button.b{background:var(--mustard)!important;color:#2b2611!important;box-shadow:none!important}
+.hero button.b:hover{background:#f2c95f!important}
+.hero button.s{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important}
+.hero button.s:hover{background:rgba(255,255,255,.2)!important}
+.hero button.d{color:#cfe2d8!important;font-size:13.5px}
+/* days */
+.days{display:flex;flex-direction:column;gap:10px}
+.day{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px 10px 8px;transition:box-shadow .15s}
+.day:hover{box-shadow:0 6px 22px -12px rgba(40,35,20,.25)}
+.dname{text-align:center;line-height:1.1}
+.dname b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--terra)}
+.dname span{font-family:Georgia,serif;font-size:26px;color:var(--g)}
+.dmain{display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0}
+.dtext{min-width:0;display:block}
+.dtitle{display:block;font-weight:700;font-size:16px;line-height:1.25}
+.dmain:hover .dtitle{color:var(--g);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.dempty .dtitle{color:var(--mut);font-weight:600}
+.plus{display:grid;place-items:center;width:58px;height:58px;border-radius:14px;border:2px dashed #d8cdb6;color:#b9ad93;font-size:26px;flex:none}
+.day.empty{background:transparent;border-style:dashed}
+.day.cooked{opacity:.65}
+.dacts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ib{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.ib:hover{border-color:var(--g);color:var(--g)}
+.ib.x{padding:7px 10px;color:var(--mut)}
+.ib.x:hover{color:var(--warn);border-color:var(--warn)}
+/* thumbs */
+.thumb{--c:#cfd8cf;flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:14px;background:var(--c);background-image:radial-gradient(circle at 30% 25%,rgba(255,255,255,.45),transparent 60%)}
+.thumb svg{width:60%;height:60%;fill:rgba(255,255,255,.55);stroke:rgba(30,40,30,.75);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.thumb.sm{width:44px;height:44px;border-radius:11px}
+.thumb.big{width:100%;height:110px;border-radius:0}
+.thumb.big svg{width:64px;height:64px}
+.thumb.hero{width:100%;height:150px;border-radius:0;background:transparent}
+.thumb.hero svg{width:96px;height:96px}
+/* recipes */
+.rtop{position:sticky;top:0;z-index:4;background:var(--cream);padding:4px 0 10px;margin-bottom:6px}
+.search input{width:100%;padding:14px 18px!important;font-size:16px!important;border:1.5px solid var(--line)!important;background:var(--paper)!important}
+.carbs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.pill{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.rbar>span{display:flex;gap:12px;align-items:center}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:22px}
+.rc{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.rc:hover{transform:translateY(-2px);box-shadow:0 12px 28px -14px rgba(40,35,20,.35)}
+.rc-body{display:block;padding:14px 16px 12px}
+.rc-name{display:block;font-weight:700;font-size:15.5px;line-height:1.3;min-height:2.6em}
+details.fold{padding:0!important;overflow:hidden}
+details.fold summary{cursor:pointer;padding:16px 22px;font-weight:700;list-style:none}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"+";float:right;color:var(--mut);font-weight:400;font-size:20px;line-height:1}
+details.fold[open] summary::after{content:"–"}
+details.fold>*:not(summary){margin-left:22px;margin-right:22px}
+details.fold>*:last-child{margin-bottom:20px}
+.form{display:flex;flex-direction:column;gap:12px}
+.form label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mut)}
+.form-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.form input,.form textarea{width:100%;font-size:15px}
+.form .b{align-self:flex-start}
+/* modal */
+#modal .backdrop{position:fixed;inset:0;z-index:50;background:rgba(25,30,25,.45);display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .15s}
+.sheet{position:relative;background:var(--paper);border-radius:22px;width:min(760px,100%);max-height:calc(100vh - 48px);overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);animation:rise .2s}
+@keyframes fade{from{opacity:0}}@keyframes rise{from{transform:translateY(16px);opacity:.6}}
+body.modal-open{overflow:hidden}
+.m-head{position:relative;background:var(--c);background-image:radial-gradient(circle at 25% 20%,rgba(255,255,255,.45),transparent 60%)}
+.m-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:24px;line-height:1;cursor:pointer;color:var(--ink);z-index:2}
+.m-x.dark{background:#f3ecdd}
+.m-body{padding:22px 28px 26px}
+.m-body h2{font-size:28px!important;color:var(--ink)!important;margin:0 0 6px!important;line-height:1.15;padding-right:36px}
+.m-body h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
+.m-cols{display:grid;grid-template-columns:1fr 1.4fr;gap:28px}
+.steps{padding-left:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;margin-bottom:12px;line-height:1.5;font-size:14.5px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;font-weight:700}
+.m-plan{background:#f6f0e2;border-radius:16px;padding:4px 16px 16px;margin-top:20px}
+.daypick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.daypick button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 2px;cursor:pointer;font:inherit;color:var(--ink)}
+.daypick button b{display:block;font-size:14px}
+.daypick button span{font-size:11.5px;color:var(--mut)}
+.daypick button:hover{border-color:var(--g)}
+.daypick button.on{background:var(--g);border-color:var(--g);color:#fff}
+.daypick button.on span{color:#cfe2d8}
+.m-foot{margin:18px 0 0;text-align:right}
+#pq{width:100%;margin:14px 0 10px;padding:12px 16px!important;font-size:16px!important}
+.plist{display:flex;flex-direction:column;gap:4px;max-height:60vh;overflow:auto}
+.prow{display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:12px;padding:8px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.prow:hover{background:#f3ecdd}
+.prow .meta{margin-top:3px}
+/* shopping */
+.aisle{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px 8px;margin-bottom:14px}
+.aisle h3{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin:12px 0 4px}
+.aisle h3 span{color:var(--mut);font-weight:500}
+.si{display:grid;grid-template-columns:34px 1fr auto 150px;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #f1eadb}
+.aisle h3+.si{border-top:0}
+.tick{width:28px;height:28px;border-radius:50%;border:2px solid #cbbf9f;background:#fff;cursor:pointer;position:relative}
+.tick:hover{border-color:var(--g);background:#e3efe8}
+.tick:hover::after{content:"";position:absolute;left:8px;top:4px;width:7px;height:12px;border:solid var(--g);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.si-name{font-weight:600}
+.si-sub{font-size:12.5px;color:var(--mut);margin-top:2px}
+.si-qty{font-weight:700;white-space:nowrap}
+.si-price{text-align:right;font-size:13.5px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.si-price input{width:92px;padding:4px 10px!important;font-size:13px!important;text-align:right}
+.empty-state{text-align:center;padding:30px!important}
+/* budget tiles */
+.card{background:var(--paper)!important;border:1px solid var(--line)!important;border-top:1px solid var(--line)!important;border-radius:var(--r)!important;box-shadow:none!important}
+.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important}
+.card h2{color:var(--g)}
+.grid .card .big{font-family:Georgia,serif;font-size:28px;font-weight:400;color:var(--g)}
+/* toast */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:calc(100vw - 32px)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* phone */
+@media (max-width:720px){
+  header{flex-direction:row!important;align-items:center!important;padding:12px 16px!important;position:static!important}
+  header h1 .word{font-size:22px!important}
+  .mark{width:34px!important;height:34px!important;font-size:12px!important}
+  header #status{display:none}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:40;border-radius:0;background:var(--paper)!important;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;justify-content:space-around;overflow:visible!important}
+  nav button{flex:1!important;flex-direction:column;gap:3px!important;padding:6px 4px!important;font-size:11.5px!important;color:var(--mut)!important;border-radius:12px!important;background:none!important}
+  nav button .ni{width:22px;height:22px}
+  nav button.on{color:var(--g)!important;background:#e3efe8!important}
+  main{padding:14px 12px 96px!important}
+  #toast{bottom:88px}
+  .hero{padding:20px;align-items:stretch}
+  .hero h2{font-size:25px!important}
+  .hero-btns{width:100%}
+  .hero-btns .big-b{flex:1 1 100%}
+  .day{grid-template-columns:44px 1fr;gap:10px;padding:10px}
+  .dname span{font-size:21px}
+  .dacts{grid-column:1/-1;justify-content:flex-start;padding-left:0}
+  .ib{padding:6px 10px;font-size:13px}
+  .fixed-pill{padding:6px 10px;font-size:12.5px}
+  .dacts{gap:5px}
+  .rc-name{min-height:0}
+  .thumb{width:50px;height:50px}
+  .plus{width:50px;height:50px}
+  .dtitle{font-size:15px}
+  .rgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .thumb.big{height:84px}
+  .rc-body{padding:10px 12px}
+  .rc-name{font-size:14px}
+  .rc .chip:nth-child(n+3){display:none}
+  #modal .backdrop{align-items:flex-end;padding:0}
+  .sheet{border-radius:22px 22px 0 0;max-height:92vh;width:100%}
+  .m-body{padding:18px 18px 28px}
+  .m-body h2{font-size:24px!important}
+  .m-cols{grid-template-columns:1fr;gap:0}
+  .thumb.hero{height:110px}
+  .daypick{gap:4px}
+  .si{grid-template-columns:32px 1fr auto;gap:10px}
+  .si-price{grid-column:2/-1;flex-direction:row;justify-content:space-between;align-items:center}
+  .form-row{grid-template-columns:1fr 1fr}
+  .rtop{top:0}
+}
 </style>
 </head>
 <body>
 <header>
   <h1><span class="mark">HG</span><span class="word">Hello Groves</span><span class="tag">dinners for four, sorted</span></h1>
   <nav>
-    <button data-tab="recipes">Recipes</button>
-    <button data-tab="weekly">4 weekly</button>
-    <button data-tab="shop">Shopping</button>
-    <button data-tab="budget">Budget</button>
+    <button data-tab="weekly"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Plan</span></button>
+    <button data-tab="shop"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg><span>Shopping</span></button>
+    <button data-tab="recipes"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V6M8 9h6M8 13h6"/></svg><span>Recipes</span></button>
+    <button data-tab="budget"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.5c-.6-.9-1.7-1.5-3-1.5-1.9 0-3 1-3 2.3 0 3.2 6 1.7 6 5 0 1.4-1.3 2.4-3 2.4-1.4 0-2.6-.6-3.2-1.6M12 5v2M12 17v2"/></svg><span>Budget</span></button>
   </nav>
   <div class="note" id="status" style="color:#fff;opacity:.85">Loading…</div>
 </header>
 <main><div id="view"></div></main>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
@@ -178,7 +416,8 @@ const SEED={
 };
 
 let S=JSON.parse(JSON.stringify(SEED));
-let tab="weekly", ref=null, timer=null, status="Loading…";
+let reviewing=false, modal=null;
+let tab="weekly", ref=null, timer=null, status="Loading…", recipeQuery="", recipeCarb="";
 
 async function connect(){
   try{
@@ -200,6 +439,7 @@ async function connect(){
   }
   render();
   addMissingStarters();
+  const nBefore=S.recipes.length; dropBinned(); applyDinnerRules(); tidyGarlicSteps(); if(S.recipes.length!==nBefore||S.rulesV1) save();
   render();
 }
 
@@ -862,6 +1102,64 @@ function addBatchF(){
     ['Spiced Chicken Shawarma Rice','Rice','Hob',20,'Rice 300 g; chicken thighs 500 g; natural yoghurt 150 g; ground cumin 1 tsp; smoked paprika 1 tsp; garlic granules 2 g; cucumber 1 each; tomatoes 2 each',10,'Check yoghurt label',['Cook the rice for 12 minutes.','Toss the chicken in the cumin, paprika and garlic granules and fry for 8 minutes until golden.','Dice the cucumber and tomatoes.','Stir a spoon of the yoghurt into the chicken pan for 1 minute.','Serve the chicken on the rice with the salad and remaining yoghurt.']]
   ],'batchF');
 }
+function addBatchHF(){
+  // Original recipes written in the style of popular UK recipe-box dinners, checked against the dinner rules
+  addRecipes([
+    ["Ginger Hoisin Beef Udon with Sugar Snaps", "Noodles", "Hob", 15, "Beef mince 500 g; udon noodles 600 g; hoisin sauce 4 tbsp; ginger paste 1 tbsp; soy sauce 2 tbsp; sugar snap peas 200 g; spring onions 3 each; vegetable oil 1 tbsp", 9, "Check hoisin and soy labels", ["Slice the spring onions and halve the sugar snaps.", "Fry the beef mince in the oil over a high heat for 6 minutes until browned and a little crisp at the edges.", "Add the ginger paste and sugar snaps and stir-fry for 2 minutes.", "Add the udon noodles with a splash of water, then the hoisin and soy sauce, and toss for 3 minutes until glossy.", "Scatter over the spring onions to serve."]],
+    ["Sticky Gochujang King Prawn Noodles", "Noodles", "Hob", 15, "king prawns 400 g; egg noodles 300 g; gochujang paste 2 tbsp; soy sauce 2 tbsp; honey 1 tbsp; Bell pepper 2 each; spring onions 3 each; vegetable oil 1 tbsp", 11, "Check gochujang and soy labels", ["Boil the noodles for 4 minutes, then drain.", "Mix the gochujang, soy sauce and honey with 3 tbsp water.", "Slice the peppers and fry in the oil for 3 minutes.", "Add the prawns and cook for 3 minutes until pink.", "Toss in the noodles and sauce for 2 minutes until sticky, then top with sliced spring onions."]],
+    ["Sweet Chilli Pork Mince Noodles", "Noodles", "Hob", 15, "Pork mince 500 g; egg noodles 300 g; sweet chilli sauce 4 tbsp; soy sauce 2 tbsp; Bell pepper 2 each; carrots 2 each; garlic granules 2 g; vegetable oil 1 tbsp", 8, "Check sauce labels", ["Boil the noodles for 4 minutes, then drain.", "Fry the pork mince in the oil for 6 minutes until golden.", "Add the sliced peppers, grated carrot and garlic granules for 3 minutes.", "Stir in the sweet chilli and soy sauce.", "Toss through the noodles until coated."]],
+    ["Hot Honey Chicken Udon", "Noodles", "Hob", 20, "Chicken breast 500 g; udon noodles 600 g; sriracha 2 tbsp; honey 2 tbsp; soy sauce 2 tbsp; Bell pepper 2 each; mangetout 150 g; vegetable oil 1 tbsp", 10, "Check soy sauce label", ["Slice the chicken and peppers.", "Fry the chicken in the oil for 7 minutes until cooked through.", "Add the peppers and mangetout for 3 minutes.", "Mix the sriracha, honey and soy sauce, then add with the udon and a splash of water.", "Toss for 3 minutes until the noodles are hot and glazed."]],
+    ["Indonesian-Style Sticky Beef Noodles", "Noodles", "Hob", 20, "Beef mince 500 g; egg noodles 300 g; kecap manis 4 tbsp; ginger paste 1 tbsp; red chilli 1 each; carrots 2 each; broccoli 1 each; spring onions 3 each; vegetable oil 1 tbsp", 9, "Check kecap manis label", ["Boil the noodles for 4 minutes, adding the broccoli florets for the last 2 minutes, then drain.", "Fry the beef mince in the oil for 6 minutes until browned.", "Add the ginger paste, sliced chilli and grated carrot for 2 minutes.", "Pour in the kecap manis and a splash of water and bubble until sticky.", "Toss in the noodles and broccoli, then top with spring onions."]],
+    ["Teriyaki Chicken and Mushroom Udon", "Noodles", "Hob", 20, "Chicken thighs 500 g; udon noodles 600 g; teriyaki sauce 5 tbsp; mushrooms 250 g; spring onions 3 each; garlic granules 2 g; vegetable oil 1 tbsp", 9, "Check teriyaki label", ["Slice the chicken thighs and mushrooms.", "Fry the chicken in the oil for 8 minutes until golden and cooked through.", "Add the mushrooms and garlic granules for 4 minutes.", "Add the udon, teriyaki sauce and a splash of water and toss for 3 minutes.", "Scatter over the spring onions."]],
+    ["Korean-Style Beef and Pepper Noodles", "Noodles", "Hob", 15, "Beef mince 500 g; egg noodles 300 g; gochujang paste 2 tbsp; soy sauce 2 tbsp; brown sugar 1 tbsp; Bell pepper 2 each; white cabbage 200 g; vegetable oil 1 tbsp", 9, "Check gochujang and soy labels", ["Boil the noodles for 4 minutes and drain.", "Fry the beef in the oil for 6 minutes until browned.", "Add the sliced peppers and shredded cabbage for 3 minutes.", "Stir in the gochujang, soy sauce, sugar and 3 tbsp water.", "Toss through the noodles and serve."]],
+    ["One-Pot Peri Peri Chicken Rice with Peas", "Rice", "Hob", 25, "Chicken thighs 500 g; rice 300 g; peri peri seasoning 2 tbsp; Bell pepper 2 each; onion 1 each; frozen peas 150 g; chicken stock cube 1 each; vegetable oil 1 tbsp", 9, "Check seasoning label", ["Dice the chicken, onion and peppers.", "Fry the chicken in the oil for 5 minutes, then add the onion, peppers and peri peri seasoning for 2 minutes.", "Stir in the rice, then 700 ml hot water and the stock cube.", "Cover and simmer for 15 minutes, adding the peas for the last 3 minutes.", "Fluff up and serve."]],
+    ["Cajun Chicken Dirty Rice with Soured Cream", "Rice", "Hob", 25, "Chicken breast 500 g; rice 300 g; cajun seasoning 2 tbsp; Bell pepper 2 each; onion 1 each; frozen peas 150 g; chicken stock cube 1 each; soured cream 150 ml; vegetable oil 1 tbsp", 9, "Check seasoning label", ["Dice the chicken, pepper and onion.", "Fry the chicken in the oil for 5 minutes, then add the veg and cajun seasoning for 2 minutes.", "Stir in the rice, 700 ml hot water and the stock cube.", "Cover and simmer for 15 minutes, adding the peas for the last 3 minutes.", "Serve with a dollop of soured cream."]],
+    ["Takeaway-Style King Prawn Fried Rice", "Rice", "Hob", 20, "king prawns 400 g; rice 300 g; eggs 3 each; frozen peas 150 g; Bell pepper 1 each; spring onions 4 each; soy sauce 3 tbsp; garlic granules 2 g; vegetable oil 2 tbsp", 10, "Check soy sauce label", ["Cook the rice for 12 minutes, drain and spread out to steam dry.", "Fry the diced pepper and peas in the oil for 3 minutes.", "Add the prawns and garlic granules for 3 minutes until pink.", "Push to one side and scramble the eggs.", "Add the rice and soy sauce and stir-fry for 3 minutes, then top with spring onions."]],
+    ["Quick Butter Chicken with Fluffy Basmati", "Rice", "Hob", 25, "Chicken breast 500 g; basmati rice 300 g; butter chicken paste 4 tbsp; passata 400 g; double cream 150 ml; butter 20 g; onion 1 each; coriander 1 bunch", 10, "Check curry paste label", ["Cook the rice for 12 minutes.", "Fry the diced onion in the butter for 4 minutes, then add the diced chicken for 5 minutes.", "Stir in the curry paste for 1 minute, then the passata, and simmer for 8 minutes.", "Stir in the cream and warm through.", "Serve on the rice with chopped coriander."]],
+    ["Chicken Rogan Josh with Cardamom Rice", "Rice", "Hob", 25, "Chicken thighs 500 g; basmati rice 300 g; rogan josh paste 4 tbsp; chopped tomatoes 1 tin; onion 1 each; Bell pepper 1 each; cardamom pods 4 each; natural yoghurt 150 g; vegetable oil 1 tbsp", 9, "Check curry paste label", ["Cook the rice with the bashed cardamom pods for 12 minutes.", "Fry the diced onion and pepper in the oil for 4 minutes.", "Add the diced chicken for 5 minutes, then the curry paste for 1 minute.", "Pour in the tomatoes and simmer for 10 minutes until thick.", "Serve on the rice with a spoon of yoghurt."]],
+    ["Thai Red King Prawn Curry with Jasmine Rice", "Rice", "Hob", 20, "king prawns 400 g; jasmine rice 300 g; thai red curry paste 3 tbsp; coconut milk 400 ml; Bell pepper 1 each; carrots 1 each; baby spinach 100 g; lime 1 each", 11, "Check curry paste label", ["Cook the rice for 12 minutes.", "Fry the curry paste for 1 minute, then add the sliced pepper and carrot for 3 minutes.", "Pour in the coconut milk and simmer for 5 minutes.", "Add the prawns for 3 minutes until pink, then stir in the spinach to wilt.", "Squeeze in the lime and serve on the rice."]],
+    ["Indonesian-Style Coconut Chicken Curry", "Rice", "Hob", 25, "Chicken thighs 500 g; rice 300 g; indonesian style spice mix 2 tbsp; coconut milk 400 ml; sugar snap peas 150 g; kecap manis 2 tbsp; lime 1 each; vegetable oil 1 tbsp", 10, "Check kecap manis label", ["Cook the rice for 12 minutes.", "Fry the diced chicken in the oil for 6 minutes, then add the spice mix for 1 minute.", "Pour in the coconut milk and kecap manis and simmer for 8 minutes.", "Add the sugar snaps for the last 3 minutes.", "Squeeze over the lime and serve on the rice."]],
+    ["Spanish Chicken and Chorizo Rice", "Rice", "Hob", 25, "Chicken thighs 400 g; chorizo 150 g; rice 300 g; smoked paprika 2 tsp; Bell pepper 2 each; onion 1 each; chopped tomatoes 1 tin; chicken stock cube 1 each; frozen peas 100 g", 10, "Check chorizo label", ["Dice the chicken, chorizo, onion and peppers.", "Fry the chorizo for 2 minutes until it releases its oil, then add the chicken for 5 minutes.", "Add the onion, peppers and paprika for 2 minutes, then stir in the rice.", "Add the tomatoes, stock cube and 500 ml hot water, cover and simmer for 15 minutes.", "Stir in the peas for the last 3 minutes."]],
+    ["Smoky Chicken and Black Bean Rice", "Rice", "Hob", 25, "Chicken breast 500 g; rice 300 g; black beans 1 tin; smoked paprika 2 tsp; ground cumin 1 tsp; Bell pepper 2 each; onion 1 each; chicken stock cube 1 each; soured cream 150 ml", 9, "None expected", ["Dice the chicken, pepper and onion.", "Fry the chicken for 5 minutes, then the veg and spices for 2 minutes.", "Stir in the rice, drained beans, stock cube and 700 ml hot water.", "Cover and simmer for 15 minutes.", "Serve with soured cream."]],
+    ["Jamaican-Style Chicken Curry with Rice", "Rice", "Hob", 25, "Chicken thighs 500 g; rice 300 g; caribbean jerk seasoning 15 g; medium curry powder 1 tbsp; coconut milk 400 ml; onion 1 each; Bell pepper 1 each; dried thyme 1 tsp; vegetable oil 1 tbsp", 9, "Check seasoning label", ["Cook the rice for 12 minutes.", "Fry the diced onion, pepper and chicken in the oil for 7 minutes.", "Add the jerk seasoning, curry powder and thyme for 1 minute.", "Pour in the coconut milk and simmer for 10 minutes until thick.", "Serve on the rice."]],
+    ["Mexican-Style Beef and Chorizo Pilaf", "Rice", "Hob", 25, "Beef mince 400 g; chorizo 100 g; rice 300 g; fajita seasoning 1 each; Bell pepper 2 each; frozen peas 100 g; beef stock cube 1 each; soured cream 150 ml", 10, "Check chorizo and seasoning labels", ["Dice the chorizo and peppers.", "Fry the beef and chorizo for 6 minutes until browned.", "Add the peppers and fajita seasoning for 2 minutes, then stir in the rice.", "Add the stock cube and 700 ml hot water, cover and simmer for 15 minutes, adding the peas for the last 3.", "Serve with soured cream."]],
+    ["Sticky Miso Beef with Jasmine Rice", "Rice", "Hob", 20, "Beef mince 500 g; jasmine rice 300 g; miso paste 2 tbsp; honey 2 tbsp; soy sauce 2 tbsp; mushrooms 250 g; cucumber 1 each; rice wine vinegar 2 tbsp", 10, "Check miso and soy labels", ["Cook the rice for 12 minutes.", "Thinly slice the cucumber and toss with the vinegar.", "Fry the beef for 6 minutes, then add the sliced mushrooms for 4 minutes.", "Mix the miso, honey and soy with 3 tbsp water, add to the pan and bubble until sticky.", "Serve on the rice with the quick pickled cucumber."]],
+    ["Filipino-Style Chicken Adobo with Rice", "Rice", "Hob", 25, "Chicken thighs 600 g; rice 300 g; soy sauce 4 tbsp; apple cider vinegar 3 tbsp; brown sugar 1 tbsp; garlic granules 4 g; bay leaves 2 each; black pepper 1 tsp; spring onions 3 each", 9, "Check soy sauce label", ["Cook the rice for 12 minutes.", "Brown the chicken thighs in a pan for 6 minutes.", "Add the soy sauce, vinegar, sugar, garlic granules, bay and pepper with 100 ml water.", "Simmer for 12 minutes, turning the chicken, until the sauce is glossy.", "Slice and serve on the rice with spring onions."]],
+    ["Goan-Style King Prawn Curry with Coconut Rice", "Rice", "Hob", 20, "king prawns 400 g; basmati rice 300 g; medium curry paste 3 tbsp; coconut milk 400 ml; chopped tomatoes 1 tin; onion 1 each; baby spinach 100 g; vegetable oil 1 tbsp", 11, "Check curry paste label", ["Cook the rice for 12 minutes.", "Fry the diced onion in the oil for 4 minutes, then the curry paste for 1 minute.", "Add the tomatoes and half the coconut milk and simmer for 6 minutes.", "Add the prawns for 3 minutes, then the spinach until wilted.", "Stir the rest of the coconut milk through the rice and serve with the curry."]],
+    ["Hungarian Pork and Pepper Goulash with Rice", "Rice", "Hob", 25, "Pork loin 500 g; rice 300 g; smoked paprika 2 tsp; sweet paprika 2 tsp; Bell pepper 2 each; onion 1 each; chopped tomatoes 1 tin; soured cream 150 ml; vegetable oil 1 tbsp", 9, "None expected", ["Cook the rice for 12 minutes.", "Dice the pork and fry in the oil for 5 minutes until browned.", "Add the sliced onion and peppers for 4 minutes, then both paprikas for 1 minute.", "Add the tomatoes and simmer for 10 minutes until thick.", "Serve on the rice with soured cream."]],
+    ["Fragrant Chicken Balti with Basmati", "Rice", "Hob", 25, "Chicken breast 500 g; basmati rice 300 g; balti paste 4 tbsp; chopped tomatoes 1 tin; onion 1 each; Bell pepper 2 each; coriander 1 bunch; vegetable oil 1 tbsp", 9, "Check curry paste label", ["Cook the rice for 12 minutes.", "Fry the sliced onion and peppers in the oil for 5 minutes.", "Add the diced chicken for 5 minutes, then the balti paste for 1 minute.", "Pour in the tomatoes and simmer for 10 minutes.", "Scatter with coriander and serve on the rice."]],
+    ["Moroccan-Spiced Lamb Rice with Minty Yoghurt", "Rice", "Hob", 20, "Lamb mince 500 g; rice 300 g; ras el hanout 2 tbsp; Bell pepper 1 each; onion 1 each; natural yoghurt 150 g; mint 1 bunch; cucumber 1 each; lamb stock cube 1 each", 11, "None expected", ["Cook the rice with the stock cube for 12 minutes.", "Fry the lamb for 6 minutes, then the diced onion and pepper for 4 minutes.", "Stir in the ras el hanout for 1 minute.", "Mix the yoghurt with chopped mint and diced cucumber.", "Fork the lamb through the rice and serve with the yoghurt."]],
+    ["Sweet Chilli Steak Fried Rice", "Rice", "Hob", 20, "Sirloin steaks 2 each; rice 300 g; sweet chilli sauce 4 tbsp; frozen peas 150 g; spring onions 4 each; eggs 2 each; soy sauce 2 tbsp; sriracha 1 tbsp; vegetable oil 1 tbsp", 12, "Check sauce labels", ["Cook the rice for 12 minutes, drain and steam dry.", "Sear the steaks for 2 to 3 minutes each side, then rest and slice.", "Fry the peas for 2 minutes, then scramble in the eggs.", "Add the rice, soy sauce and sweet chilli and stir-fry for 3 minutes.", "Top with the steak, spring onions and a drizzle of sriracha."]],
+    ["Creamy Cajun Pork with Peas and Rice", "Rice", "Hob", 20, "Pork loin 500 g; rice 300 g; cajun seasoning 2 tbsp; frozen peas 150 g; double cream 150 ml; chicken stock cube 1 each; onion 1 each; vegetable oil 1 tbsp", 9, "Check seasoning label", ["Cook the rice for 12 minutes.", "Slice the pork and fry in the oil for 6 minutes.", "Add the sliced onion and cajun seasoning for 3 minutes.", "Add the cream, stock cube, 100 ml water and the peas and simmer for 4 minutes.", "Serve on the rice."]],
+    ["Creamy Cajun Beef Rigatoni with Spinach", "Pasta", "Hob", 20, "Rigatoni 400 g; Beef mince 500 g; cajun seasoning 2 tbsp; double cream 150 ml; chopped tomatoes 1 tin; baby spinach 100 g; cheddar 80 g", 10, "Check seasoning label", ["Cook the rigatoni for 11 minutes, then drain.", "Fry the beef for 6 minutes, then the cajun seasoning for 1 minute.", "Add the tomatoes and simmer for 5 minutes, then stir in the cream.", "Wilt in the spinach and toss through the pasta.", "Top with grated cheddar."]],
+    ["Garlic Cream King Prawn and Bacon Spaghetti", "Pasta", "Hob", 20, "Spaghetti 400 g; king prawns 300 g; unsmoked back bacon 1 pack; garlic granules 4 g; double cream 200 ml; green chilli 1 each; parmesan 40 g", 12, "None expected", ["Cook the spaghetti for 10 minutes and keep a mug of the water.", "Fry the chopped bacon for 4 minutes until golden.", "Add the prawns, garlic granules and sliced chilli for 3 minutes.", "Pour in the cream and simmer for 2 minutes.", "Toss through the spaghetti with the parmesan, loosening with pasta water."]],
+    ["Rosemary Lamb and Mushroom Rigatoni", "Pasta", "Hob", 20, "Rigatoni 400 g; Lamb mince 500 g; mushrooms 250 g; rosemary 1 tsp; crème fraîche 200 ml; lamb stock cube 1 each; parmesan 40 g", 11, "None expected", ["Cook the rigatoni for 11 minutes, then drain.", "Fry the lamb for 6 minutes until browned.", "Add the sliced mushrooms and rosemary for 4 minutes.", "Stir in the crème fraîche, stock cube and a splash of pasta water.", "Toss through the pasta and top with parmesan."]],
+    ["Creamy Chorizo and Sweetcorn Fusilli", "Pasta", "Hob", 15, "Fusilli 400 g; chorizo 200 g; sweetcorn 1 tin; crème fraîche 200 ml; baby spinach 100 g; smoked paprika 1 tsp; parmesan 40 g", 9, "Check chorizo label", ["Cook the fusilli for 11 minutes, then drain.", "Fry the diced chorizo for 3 minutes until crisp at the edges.", "Add the drained sweetcorn and paprika for 2 minutes.", "Stir in the crème fraîche and spinach until wilted.", "Toss through the pasta with the parmesan."]],
+    ["Fiery Nduja and Tomato Spaghetti", "Pasta", "Hob", 15, "Spaghetti 400 g; nduja 100 g; pork sausages 4 each; chopped tomatoes 1 tin; double cream 100 ml; fennel seeds 1 tsp; parmesan 40 g", 10, "Check nduja and sausage labels", ["Cook the spaghetti for 10 minutes and keep a mug of the water.", "Squeeze the sausages out of their skins and fry for 6 minutes, breaking up.", "Add the nduja and fennel seeds until melted.", "Add the tomatoes and simmer for 4 minutes, then stir in the cream.", "Toss through the spaghetti with the parmesan."]],
+    ["Smoky Bacon Amatriciana Spaghetti", "Pasta", "Hob", 20, "Spaghetti 400 g; unsmoked back bacon 1 pack; onion 1 each; chopped tomatoes 2 tin; chilli flakes 1 tsp; garlic granules 2 g; parmesan 40 g", 8, "None expected", ["Cook the spaghetti for 10 minutes.", "Fry the chopped bacon for 4 minutes until golden.", "Add the diced onion for 4 minutes, then the garlic granules and chilli flakes.", "Add the tomatoes and simmer for 8 minutes.", "Toss through the spaghetti and top with parmesan."]],
+    ["Creamy Sausage and Rosemary Gnocchi", "Pasta", "Hob", 20, "gnocchi 800 g; pork sausages 6 each; rosemary 1 tsp; garlic granules 2 g; double cream 150 ml; baby spinach 100 g; parmesan 40 g", 10, "Check sausage label", ["Squeeze the sausages out of their skins and fry for 6 minutes, breaking up.", "Add the gnocchi and fry for 5 minutes until golden.", "Add the rosemary and garlic granules for 1 minute.", "Pour in the cream with a splash of water and simmer for 2 minutes.", "Wilt in the spinach and top with parmesan."]],
+    ["Cheesy Sausage and Broccoli Spaghetti", "Pasta", "Hob", 20, "Spaghetti 400 g; pork sausages 6 each; broccoli 1 each; cream cheese 150 g; cheddar 80 g; chilli flakes 1 tsp", 9, "Check sausage label", ["Cook the spaghetti for 10 minutes, adding the broccoli florets for the last 4, and keep a mug of water.", "Squeeze the sausages out of their skins and fry for 6 minutes until golden.", "Stir in the cream cheese and a splash of pasta water.", "Add the pasta, broccoli and cheddar and toss until creamy.", "Finish with chilli flakes."]],
+    ["Rump Steak with Spicy Cajun Macaroni", "Pasta", "Hob", 20, "Rump steaks 2 each; macaroni 400 g; cajun seasoning 2 tbsp; Bell pepper 1 each; baby spinach 100 g; cream cheese 150 g; cheddar 80 g", 13, "Check seasoning label", ["Cook the macaroni for 9 minutes and keep a mug of water.", "Rub the steaks with half the cajun seasoning and fry for 2 to 3 minutes each side, then rest.", "Fry the diced pepper with the rest of the seasoning for 3 minutes.", "Stir in the cream cheese, pasta water, macaroni, spinach and cheddar.", "Slice the steak and serve on top."]],
+    ["Creamy Fajita Chicken Penne", "Pasta", "Hob", 20, "Penne 400 g; Chicken breast 500 g; fajita seasoning 1 each; Bell pepper 2 each; onion 1 each; cream cheese 150 g; chopped tomatoes 1 tin; cheddar 60 g", 10, "Check seasoning label", ["Cook the penne for 11 minutes, then drain.", "Fry the sliced chicken for 6 minutes, then add the peppers and onion for 4 minutes.", "Stir in the fajita seasoning, then the tomatoes, and simmer for 4 minutes.", "Stir in the cream cheese until smooth.", "Toss through the pasta and top with cheddar."]],
+    ["Bacon and Sun-Dried Tomato Spaghetti", "Pasta", "Hob", 15, "Spaghetti 400 g; unsmoked back bacon 1 pack; sun-dried tomatoes 100 g; crème fraîche 150 ml; baby spinach 100 g; garlic granules 2 g; parmesan 40 g", 9, "None expected", ["Cook the spaghetti for 10 minutes and keep a mug of water.", "Fry the chopped bacon for 4 minutes.", "Add the chopped sun-dried tomatoes and garlic granules for 1 minute.", "Stir in the crème fraîche and spinach.", "Toss through the spaghetti with the parmesan."]],
+    ["One-Pot Chorizo and Pepper Orzo", "Pasta", "Hob", 20, "orzo 350 g; chorizo 200 g; Bell pepper 2 each; onion 1 each; passata 400 g; chicken stock cube 1 each; smoked paprika 1 tsp; mozzarella 125 g", 9, "Check chorizo label", ["Fry the diced chorizo, onion and peppers for 5 minutes.", "Add the paprika and orzo and stir for 1 minute.", "Add the passata, stock cube and 500 ml hot water.", "Simmer for 10 minutes, stirring, until the orzo is tender.", "Tear over the mozzarella and let it melt."]],
+    ["Creamy Salmon and Spinach Tortiglioni", "Pasta", "Hob", 20, "tortiglioni 400 g; salmon fillets 4 each; crème fraîche 200 ml; baby spinach 150 g; garlic granules 2 g; dill 1 bunch; parmesan 40 g", 13, "None expected", ["Cook the pasta for 11 minutes and keep a mug of water.", "Pan-fry the salmon for 4 minutes each side, then flake into large pieces.", "Warm the crème fraîche with the garlic granules and a splash of pasta water.", "Stir in the spinach until wilted, then the pasta and chopped dill.", "Fold through the salmon and top with parmesan."]],
+    ["Tuna Puttanesca Spaghetti", "Pasta", "Hob", 15, "Spaghetti 400 g; tinned tuna 2 tin; chopped tomatoes 2 tin; black olives 100 g; capers 2 tbsp; chilli flakes 1 tsp; garlic granules 2 g", 7, "None expected", ["Cook the spaghetti for 10 minutes.", "Warm the garlic granules and chilli flakes in a little oil for 1 minute.", "Add the tomatoes, sliced olives and capers and simmer for 8 minutes.", "Flake in the drained tuna and warm through.", "Toss through the spaghetti."]],
+    ["Creamy Tomato Cajun Chicken with Mash", "Potato", "Hob", 25, "Chicken breast 500 g; potatoes 900 g; cajun seasoning 2 tbsp; chopped tomatoes 1 tin; double cream 100 ml; baby spinach 100 g; butter 25 g; milk 100 ml", 10, "Check seasoning label", ["Boil the chopped potatoes for 15 minutes, then mash with the butter and milk.", "Slice the chicken, toss in the cajun seasoning and fry for 7 minutes.", "Add the tomatoes and simmer for 5 minutes.", "Stir in the cream and spinach.", "Serve over the mash."]],
+    ["Spicy Chorizo and Butter Bean Stew with Mash", "Potato", "Hob", 25, "chorizo 200 g; butter beans 2 tin; potatoes 900 g; harissa paste 2 tbsp; chopped tomatoes 1 tin; onion 1 each; baby spinach 100 g; butter 25 g; milk 100 ml", 9, "Check chorizo and harissa labels", ["Boil the chopped potatoes for 15 minutes, then mash with the butter and milk.", "Fry the diced chorizo and onion for 5 minutes.", "Add the harissa, tomatoes and drained beans and simmer for 10 minutes.", "Stir in the spinach until wilted.", "Serve over the mash."]],
+    ["Mustard and Tarragon Chicken with Crushed Potatoes", "Potato", "Hob", 25, "Chicken breast 500 g; baby potatoes 900 g; wholegrain mustard 2 tbsp; dried tarragon 1 tsp; crème fraîche 200 ml; chicken stock cube 1 each; garlic granules 2 g; butter 25 g", 10, "Check mustard label", ["Boil the potatoes for 15 minutes, then lightly crush with the butter.", "Slice the chicken and fry for 7 minutes until golden.", "Add the garlic granules and tarragon, then the crème fraîche, mustard, stock cube and 100 ml water.", "Simmer for 3 minutes until creamy.", "Serve with the crushed potatoes."]],
+    ["Air Fryer Peri Peri Pork Steaks with Herby Potatoes", "Potato", "Air fryer", 25, "Pork loin steaks 4 each; baby potatoes 900 g; peri peri seasoning 2 tbsp; dried oregano 1 tsp; butter 25 g; broccoli 1 each; mayonnaise 4 tbsp; vegetable oil 1 tbsp", 10, "Check seasoning label", ["Boil the halved potatoes for 15 minutes, adding the broccoli for the last 4.", "Rub the pork with the oil and peri peri seasoning.", "Air fry the pork at 200C for 12 minutes, turning halfway.", "Toss the potatoes in the butter and oregano.", "Mix a pinch of peri peri into the mayo and serve on the side."]],
+    ["Smoky Haddock and Sweetcorn Chowder", "Potato", "Hob", 25, "haddock fillets 4 each; potatoes 600 g; sweetcorn 1 tin; unsmoked back bacon 1 pack; onion 1 each; milk 500 ml; chicken stock cube 1 each; smoked paprika 1 tsp", 12, "None expected", ["Fry the chopped bacon and onion for 5 minutes.", "Add the diced potatoes, paprika, stock cube, milk and 300 ml water and simmer for 12 minutes.", "Add the sweetcorn and the haddock in chunks and simmer for 5 minutes.", "Gently stir so the fish flakes.", "Serve in big bowls."]],
+    ["Chicken Tinga Tacos with Lime Mayo", "Wrap", "Hob", 20, "Chicken thighs 500 g; tortilla wraps 8 each; chipotle paste 2 tbsp; chopped tomatoes 1 tin; onion 1 each; mayonnaise 4 tbsp; lime 1 each; iceberg lettuce 1 each", 9, "Check chipotle paste label", ["Fry the sliced onion for 4 minutes, then the chicken thighs for 6 minutes.", "Add the chipotle paste and tomatoes and simmer for 8 minutes.", "Shred the chicken with two forks in the sauce.", "Mix the mayo with lime zest and juice.", "Warm the wraps and fill with lettuce, chicken and lime mayo."]],
+    ["Chipotle Pulled Pork Tacos", "Wrap", "Hob", 20, "Pork shoulder steaks 4 each; tortilla wraps 8 each; chipotle paste 2 tbsp; honey 1 tbsp; red onion 1 each; soured cream 150 ml; white cabbage 200 g; lime 1 each", 10, "Check chipotle paste label", ["Thinly slice the pork and fry for 6 minutes until golden.", "Add the chipotle paste, honey and 100 ml water and simmer for 6 minutes until sticky, then pull apart.", "Shred the cabbage and red onion and toss with lime juice.", "Warm the wraps.", "Fill with pork, slaw and soured cream."]],
+    ["Cheesy Beef Burritos with Lime Mayo", "Wrap", "Hob", 20, "Beef mince 500 g; tortilla wraps 8 each; rice 200 g; kidney beans 1 tin; fajita seasoning 1 each; cheddar 120 g; mayonnaise 4 tbsp; lime 1 each", 10, "Check seasoning label", ["Cook the rice for 12 minutes.", "Fry the beef for 6 minutes, then add the seasoning and drained beans with a splash of water for 3 minutes.", "Mix the mayo with lime juice.", "Fill the wraps with rice, beef, cheese and lime mayo and roll up.", "Toast seam side down in a dry pan for 1 minute each side."]],
+    ["Smoky Beef and Pineapple Tacos", "Wrap", "Hob", 15, "Beef mince 500 g; tortilla wraps 8 each; smoked paprika 2 tsp; ground cumin 1 tsp; pineapple chunks 1 tin; red onion 1 each; soured cream 150 ml; coriander 1 bunch", 9, "None expected", ["Fry the beef for 6 minutes, then add the paprika and cumin for 1 minute.", "Drain the pineapple, char it in a hot dry pan for 3 minutes, then chop.", "Mix the pineapple with diced red onion and chopped coriander.", "Warm the wraps.", "Fill with beef, pineapple salsa and soured cream."]],
+    ["BBQ Pulled Pork Quesadillas", "Wrap", "Hob", 20, "Pork mince 500 g; tortilla wraps 8 each; bbq sauce 4 tbsp; smoked paprika 1 tsp; Bell pepper 1 each; cheddar 150 g; soured cream 150 ml", 9, "Check bbq sauce label", ["Fry the pork mince for 6 minutes, then the diced pepper for 3 minutes.", "Stir in the bbq sauce and paprika.", "Spread the filling over 4 wraps, top with cheese and a second wrap.", "Toast in a dry pan for 2 minutes each side until the cheese melts.", "Cut into wedges and serve with soured cream."]],
+    ["Chorizo and Beef Soft Tacos with Soured Cream", "Wrap", "Hob", 20, "Beef mince 400 g; chorizo 100 g; tortilla wraps 8 each; kidney beans 1 tin; Bell pepper 1 each; cheddar 100 g; soured cream 150 ml; tomatoes 2 each", 10, "Check chorizo label", ["Fry the diced chorizo for 2 minutes, then the beef for 6 minutes.", "Add the diced pepper and drained beans for 4 minutes with a splash of water.", "Dice the tomatoes.", "Warm the wraps.", "Fill with the beef, tomatoes, cheddar and soured cream."]],
+    ["Goan-Style Basa and Spinach Curry", "Rice", "Hob", 20, "basa fillets 4 each; basmati rice 300 g; medium curry paste 3 tbsp; coconut milk 400 ml; chopped tomatoes 1 tin; baby spinach 100 g; onion 1 each; coriander 1 bunch", 9, "Check curry paste label", ["Cook the rice for 12 minutes.", "Fry the diced onion for 4 minutes, then the curry paste for 1 minute.", "Add the tomatoes and coconut milk and simmer for 5 minutes.", "Add the basa in chunks for 5 minutes until it flakes, then wilt in the spinach.", "Stir chopped coriander through the rice and serve."]],
+    ["Gumbo-Style Spicy Haddock and Sausage Rice", "Rice", "Hob", 25, "haddock fillets 3 each; pork sausages 4 each; rice 300 g; cajun seasoning 2 tbsp; Bell pepper 2 each; onion 1 each; chopped tomatoes 1 tin; chicken stock cube 1 each", 11, "Check sausage and seasoning labels", ["Cook the rice for 12 minutes.", "Slice the sausages and fry for 5 minutes, then add the diced onion and peppers for 4 minutes.", "Add the cajun seasoning, tomatoes, stock cube and 200 ml water and simmer for 6 minutes.", "Add the haddock in chunks for 5 minutes until it flakes.", "Serve over the rice."]]
+  ],'batchHF');
+}
 function addBatchG(){
   addRecipes([
     ['Air Fryer Chicken Thighs With Rice & Peppers','Rice','Air fryer',24,'Chicken thighs 500 g; rice 300 g; red pepper 2 each; smoked paprika 1 tsp; garlic granules 2 g; vegetable oil 1 tbsp; spring onions 2 each',9,'None expected',['Cook the rice for 12 minutes on the hob.','Toss the chicken thighs in the oil, paprika and garlic granules.','Air fry the chicken and sliced peppers at 200C for 12 minutes, shaking halfway.','Check the chicken is cooked through.','Serve the chicken and peppers on the rice with spring onions.']],
@@ -1163,6 +1461,7 @@ function seedPantry(){
   addBatchD();
   addBatchE();
   addBatchG();
+  addBatchHF();
   renameDull();
   flavourDull();
   purgeHated();
@@ -1192,8 +1491,9 @@ function addMissingStarters(){
     S.recipes.forEach(r=>{ if((!r.steps||r.stepsV!==2)&&METHODS[r.name]){ r.steps=METHODS[r.name]; r.stepsV=2; bf++; } });
     Object.keys(S.plan).forEach(d=>{ if(S.plan[d]&&!S.recipes.some(r=>r.id===S.plan[d].recipeId)) delete S.plan[d]; });
     let n=0;
+    const bin=binNames();
     STARTER.forEach(x=>{
-      if(!S.recipes.some(r=>norm(r.name)===norm(x.name))){
+      if(!bin.has(normN(x.name))&&!S.recipes.some(r=>norm(r.name)===norm(x.name))){
         S.recipes.push({...x,id:uid0(),steps:METHODS[x.name]||[],stepsV:2,ingredients:x.ingredients.map(i=>({...i}))}); n++;
       }
     });
@@ -1218,8 +1518,78 @@ function save(){
     paintStatus();
   },300);
 }
-function note(msg){ status=msg; paintStatus(); }
+window.addEventListener("pagehide",()=>{ if(!ref&&timer){ clearTimeout(timer); try{ localStorage.setItem("kitchen",JSON.stringify(S)); }catch(e){} } });
+function note(msg){ status=msg; paintStatus(); toast(msg); }
 
+
+/* ---- Dinner rules: one place, used by the generator and the library clean-up ---- */
+const RULES=[
+  ["Over 25 minutes", r=>(Number(r.prep)||0)+(Number(r.cook)||0)>25],
+  ["Needs the oven", r=>/oven/i.test(r.method||"")||/\boven\b|preheat/i.test((r.steps||[]).join(" "))],
+  ["Crispy, doesn't reheat well", r=>/crisp|chips|fries|nugget|breaded|schnitzel|katsu|tempura|goujon|fish finger|fish ?cake|wedges|panko|scampi|popcorn|fritter|rosti/i.test(rText(r))],
+  ["No meat or fish", r=>!isMeatFish(r)],
+  ["Lentils", r=>/lentil|\bdal\b|dhal/i.test(rText(r))],
+  ["Sandwich, not a wrap or burger", r=>isSandwich(r)||/pitta|panini|\bsubs?\b|melts?\b|french dip|breakfast roll/i.test(r.name||"")],
+  ["Hated ingredient", r=>/pak choi|bok choy|thai green|green curry|cous ?cous|\bhash/i.test(rText(r))],
+  ["Disliked ingredient", r=>/courgette|zucchini|green bean|leek|\bham\b|sesame|peanut|\blemon\b(?!grass)/i.test(rText(r))],
+  ["Baked beans", r=>/baked bean|sausage and bean|bean fry/i.test(rText(r))],
+  ["Contains nuts", r=>/cashew|almond|walnut|pistachio|pine ?nut|hazelnut|pecan|macadamia|satay|praline|nut butter/i.test(rText(r))||(r.ingredients||[]).some(i=>/pesto/i.test(i.name||"")&&!/nut-free/i.test(i.name||""))],
+  ["Ready meal", r=>isReadyMeal(r)],
+  ["Doesn't reheat well", r=>/fried egg|poached egg|salad\b/i.test(r.name||"")],
+  ["You binned it", r=>/^(chicken and bacon potato cakes|chilli stuffed jacket potatoes)$/i.test(String(r.name||"").trim())]
+];
+function rText(r){ return (r.name||"")+" | "+(r.ingredients||[]).map(i=>i.name||"").join(" | "); }
+function ruleBreaks(r){ if(FIXED_NAMES.includes(r.name)||r.allowed) return []; return RULES.filter(([,f])=>{ try{ return f(r); }catch(e){ return false; } }).map(([why])=>why); }
+function inAnyPlan(id){ return [S.plan||{},...Object.values(S.weekPlans||{})].some(pl=>Object.values(pl||{}).some(p=>p&&p.recipeId===id)); }
+function applyDinnerRules(){
+  [...(S.recipes||[]),...(S.recipeBin||[])].forEach(r=>{
+    if(/pepperoni/i.test(r.name||"")&&!(r.ingredients||[]).some(i=>/pepperoni/i.test(i.name||""))){
+      const bp=(r.ingredients||[]).find(i=>i.name==="Bell pepper"&&normU(i.unit)==="g"); if(bp){ bp.name="pepperoni"; } else r.ingredients.splice(1,0,{name:"pepperoni",qty:100,unit:"g"});
+    }
+  });
+  // pesto must always be bought nut-free
+  (S.recipes||[]).forEach(r=>(r.ingredients||[]).forEach(i=>{ if(/pesto/i.test(i.name||"")&&!/nut-free/i.test(i.name)) i.name="nut-free "+i.name.replace(/^green /i,""); }));
+  if(S.rulesV1&&!S.rulesV2){
+    // carbonara is fine: bring back any that were only removed for reheating
+    S.recipeBin=(S.recipeBin||[]).filter(r=>{
+      if(/carbonara/i.test(r.name||"")&&r.removedWhy==="Doesn't reheat well"&&!ruleBreaks(r).length){ delete r.removedWhy; if(!S.recipes.some(x=>normN(x.name)===normN(r.name))) S.recipes.push(r); return false; }
+      return true;
+    });
+    const out=(S.recipes||[]).filter(r=>ruleBreaks(r).includes("You binned it")&&!inAnyPlan(r.id));
+    out.forEach(r=>{ r.removedWhy="You binned it"; });
+    binRecipes(out.map(r=>r.id));
+  }
+  S.rulesV2=true;
+  if(S.rulesV1) return;
+  const out=(S.recipes||[]).filter(r=>ruleBreaks(r).length&&!inAnyPlan(r.id));
+  out.forEach(r=>{ r.removedWhy=ruleBreaks(r).join(", "); });
+  binRecipes(out.map(r=>r.id));
+  S.rulesV1=true;
+  if(out.length) status=`Removed ${out.length} recipes that break your dinner rules. See the bottom of Recipes to bring any back.`;
+}
+function tidyGarlicSteps(){
+  const fix=x=>String(x)
+    .replace(/,? and (crush|peel and slice|finely chop|slice|chop|grate|mince) the garlic granules/gi,"")
+    .replace(/(crush|peel and slice|finely chop|slice|chop|grate|mince) the garlic granules,? (and )?/gi,"")
+    .replace(/\b(sliced|crushed|chopped|minced|grated) garlic granules/gi,"garlic granules")
+    .replace(/\b((?:slice|chop|crush|mince|grate)[^.]*?) and (?:the )?garlic granules/gi,"$1")
+    .replace(/,\s*\./g,".").replace(/\s+\./g,".").replace(/, and ([a-z])/g," and $1").replace(/heats, ([a-z])/g,"heats, $1")
+    .replace(/^([a-z])/,c=>c.toUpperCase());
+  (S.recipes||[]).forEach(r=>{ if(Array.isArray(r.steps)) r.steps=r.steps.map(fix).filter(x=>x.replace(/[^a-z]/gi,"").length>3&&!/^While the (water|rice|pasta) (heats|cooks)\.?$/i.test(x.trim())); });
+}
+function binNames(){ return new Set((S.recipeBin||[]).map(r=>normN(r.name))); }
+function dropBinned(){
+  const bin=binNames(); if(!bin.size) return;
+  S.recipes=(S.recipes||[]).filter(r=>!bin.has(normN(r.name)));
+}
+function binRecipes(ids){
+  const set=new Set(ids);
+  S.recipeBin=S.recipeBin||[];
+  (S.recipes||[]).filter(r=>set.has(r.id)).forEach(r=>{ if(!S.recipeBin.some(b=>normN(b.name)===normN(r.name))) S.recipeBin.push(r); });
+  S.recipes=S.recipes.filter(r=>!set.has(r.id));
+  const clean=pl=>Object.keys(pl||{}).forEach(d=>{ if(pl[d]&&set.has(pl[d].recipeId)&&!pl[d].cooked) delete pl[d]; });
+  clean(S.plan); Object.values(S.weekPlans||{}).forEach(clean);
+}
 function backFor(s){ const b=bandFor(s.name,1,s.unit); return (b&&normU(b.unitName)===normU(s.unit))?b.pack:1; }
 function purgeSideSalad(){
   const bad=/side salad/i;
@@ -1230,16 +1600,18 @@ function purgeSideSalad(){
   S.stock=(S.stock||[]).filter(s=>!bad.test(s.name));
 }
 function normaliseIngredients(){
-  const isPep=n=>/pepper/i.test(n)&&!/salt|black|white|chilli|paprika|sichuan|cayenne/i.test(n);
+  const isPep=n=>/pepper/i.test(n)&&!/salt|black|white|chilli|paprika|sichuan|cayenne|pepperoni|peppercorn|jalape|piquant|sauce|seasoning/i.test(n);
   (S.recipes||[]).forEach(r=>{
     (r.ingredients||[]).forEach(i=>{
       if(isPep(i.name)) i.name="Bell pepper";
       if(/garlic/i.test(i.name)&&!/granule/i.test(i.name)){
         const u=String(i.unit||"").toLowerCase();
-        if(u==="clove"||u==="each"||u===""){ i.qty=+((Number(i.qty)||1)*2).toFixed(1); i.unit="g"; }
+        if(u==="clove"||u==="cloves"||u==="each"||u===""){ i.qty=+((Number(i.qty)||1)*2).toFixed(1); i.unit="g"; }
         i.name="garlic granules";
       }
       if(/granule/i.test(i.name)&&String(i.unit||"").toLowerCase()==="tsp"){ i.qty=+(Number(i.qty)*4).toFixed(1); i.unit="g"; }
+      if(/granule/i.test(i.name)&&/^cloves?$/i.test(String(i.unit||""))){ i.qty=+((Number(i.qty)||1)*2).toFixed(1); i.unit="g"; }
+      if(/granule/i.test(i.name)&&String(i.unit||"").toLowerCase()==="tbsp"){ i.qty=+(Number(i.qty)*12).toFixed(1); i.unit="g"; }
     });
     if(Array.isArray(r.steps)) r.steps=r.steps.map(x=>x.replace(/\bgarlic\b(?! granules)/gi,"garlic granules"));
   });
@@ -1362,30 +1734,24 @@ function vStock(){
     </div></div>`;
 }
 
-function vRecipes(){
-  const cards=S.recipes.map(r=>{
-    const per=r.servings>0?r.cost/r.servings:0;
-    return `<div class="card">
-      <div class="row" style="justify-content:space-between"><strong>${esc(r.name)}</strong>
-        <button class="d" data-a="rec-del" data-id="${r.id}">Remove</button></div>
-      <div class="muted">${r.servings} servings · ${r.prep+r.cook} min · ${gbp(r.cost)} total (${gbp(per)} each)</div>
-      <div class="note">${esc(r.method||'')}${r.carb?' · '+esc(r.carb):''}${r.nut?' · '+esc(r.nut):''}</div>
-      <ul style="padding-left:18px;margin:8px 0">${r.ingredients.map(i=>`<li>${esc(i.name)}: ${i.qty} ${esc(i.unit)}</li>`).join("")}</ul>
-    </div>`;
-  }).join("");
-  return `<div class="grid">${cards||'<div class="muted">No recipes yet.</div>'}</div>
-    <div class="card" style="margin-top:14px"><h2>Starter recipes</h2><p class="note">Over 100 original dinners for four, all 25 minutes or less, no oven: airfryer or hob only. Pasta, potatoes, rice and bread, mostly meat or fish. Adds only the ones you don't already have. Costs are rough estimates, so edit them to your own prices.</p><button class="b" data-a="rec-starter">Add starter recipes</button></div>
-    <div class="card"><h2>Add a recipe</h2>
-    <div class="row">
-      <input id="rn" placeholder="Recipe name" size="24">
-      <input id="rs" type="number" min="1" value="4" style="width:90px" title="Servings">
-      <input id="rc" type="number" min="0" step="0.01" placeholder="Cost £" style="width:110px">
-      <input id="rp" type="number" min="0" placeholder="Prep min" style="width:100px">
-      <input id="rk" type="number" min="0" placeholder="Cook min" style="width:100px">
-    </div>
-    <p class="note">Ingredients, one per line as: name, quantity, unit (for example: Rice, 300, g)</p>
-    <textarea id="ri"></textarea>
-    <p><button class="b" data-a="rec-add">Save recipe</button></p></div>`;
+function vReview(){
+  S.keptRecipes=S.keptRecipes||[];
+  const kept=new Set(S.keptRecipes);
+  const todo=[...S.recipes].sort((a,b)=>String(a.name).localeCompare(String(b.name))).filter(r=>!kept.has(normN(r.name)));
+  const keptN=S.recipes.length-todo.length, binN=(S.recipeBin||[]).length, total=S.recipes.length+binN;
+  const pct=total?Math.round((total-todo.length)/total*100):100;
+  const bar=`<div class="rv-bar"><div style="width:${pct}%"></div></div><p class="muted">${keptN} kept · ${binN} removed · ${todo.length} to go</p>`;
+  if(!todo.length) return `<div class="card rv">${bar}<h2>All sorted</h2><p>Every recipe left in your library is one you chose to keep.</p><p class="row"><button class="b" data-a="rv-stop">Back to recipes</button><button class="s" data-a="rv-reset">Start the sort again</button></p></div>`;
+  const r=todo[0];
+  const steps=Array.isArray(r.steps)&&r.steps.length?`<ol class="rv-steps">${r.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:'';
+  return `<div class="card rv">${bar}
+    <p class="kick muted">${esc(r.method||'')}${r.carb?' · '+esc(r.carb):''} · ${r.prep+r.cook} min · ${gbp(r.cost)}</p>
+    <h2 class="rv-name">${esc(r.name)}</h2>
+    <ul class="ing">${r.ingredients.map(i=>`<li><span>${esc(i.name)}</span><span>${i.qty} ${esc(i.unit)}</span></li>`).join("")}</ul>
+    ${steps?`<details><summary class="muted">Method</summary>${steps}</details>`:''}
+    <div class="rv-btns"><button class="rv-no" data-a="rv-no" data-id="${r.id}">Remove <span>←</span></button><button class="rv-yes" data-a="rv-yes" data-id="${r.id}">Keep <span>→</span></button></div>
+    <p class="row" style="justify-content:space-between;margin:14px 0 0"><button class="d" data-a="rv-undo"${S.lastReview?'':' disabled'}>Undo last</button><button class="d" data-a="rv-stop">Finish for now</button></p>
+  </div>`;
 }
 
 function switchWeek(k){
@@ -1396,36 +1762,19 @@ function switchWeek(k){
   S.plan=S.weekPlans[k]||{};
   S.weekPlans[k]=S.plan;
 }
-function vPlan(){
-  const opts=id=>`<option value="">— nothing —</option>`+S.recipes.map(r=>`<option value="${r.id}"${r.id===id?' selected':''}>${esc(r.name)}</option>`).join("");
-  const rows=DAYS.map(d=>{
-    const p=S.plan[d]||{};
-    const r=S.recipes.find(x=>x.id===p.recipeId);
-    const action=!r?'':(p.cooked?'<span class="ok">Cooked, stock updated</span>':`<button class="s" data-a="plan-cook" data-day="${d}">Cook → use stock</button>`);
-    return `<tr><td><strong>${d}</strong></td>
-      <td><select data-a="plan-set" data-day="${d}">${opts(p.recipeId)}</select></td>
-      <td>${r?gbp(r.cost):'<span class="muted">—</span>'}</td>
-      <td>${action}</td></tr>`;
-  }).join("");
-  const wk=S.weekKey||'w0';
-  return `<div class="card"><h2>${weekLabel(wk)} · plan</h2>
-    <table><thead><tr><th>Day</th><th>Dinner</th><th>Cost</th><th></th></tr></thead><tbody>${rows}</tbody></table>
-    <p class="row" style="margin-top:10px"><button class="b" data-a="plan-generate">Generate random week</button> <button class="b" data-a="plan-confirm">Confirm week (PDF)</button> <button class="s" data-a="plan-clear">Clear week</button></p><p class="note">Generate fills Monday to Thursday and Sunday with five dinners, no more than two of any carb. Friday is chicken nuggets and Saturday is pizza. No sandwiches or wraps. Cooked days are left alone.</p></div>`;
-}
-
 const SECTIONS=["Fruit & Veg","Meat & Fish","Dairy & Eggs","Cupboard & Baking","Spices & Seasonings","Breakfast & Treats","Drinks","Frozen","Toiletries & Household","Other"];
 function sectionFor(name){
   const n=String(name).toLowerCase();
   const rules=[
     [/shampoo|shower|toothpaste|toothbrush|deodorant|toilet roll|washing up|bin bag|handwash/,"Toiletries & Household"],
-    [/\bpop\b|cola|lemonade|fizzy|juice|squash/,"Drinks"],
+    [/\bpop\b|\bcola\b|lemonade|fizzy|juice|squash/,"Drinks"],
     [/oats|granola|cereal|honey|jam\b|cake|biscuit|chocolate|ice cream|crisps/,"Breakfast & Treats"],
-    [/frozen/,"Frozen"],
-    [/seasoning|spice|paprika|thyme|oregano|rosemary|cinnamon|granules|herbes|salt|jerk/,"Spices & Seasonings"],
-    [/stock|bicarbonate|cornflour|flour|breadcrumb|crispy onion|sauce|soy|oil\b|ketjap|sriracha|relish|puree|purée|miso|paste|vinegar|rice wine|glaze|tinned|tin\b|passata|kidney|chickpea|bean|coconut|pineapple|sweetcorn|pasta|penne|fusilli|spaghetti|macaroni|rigatoni|linguine|tagliatelle|fettuccine|orzo|gnocchi|rice\b|basmati|arborio|paella|noodle|sun-dried|chopped tomato/,"Cupboard & Baking"],
-    [/mince|sausage|bacon|\bham\b|chorizo|pepperoni|salmon|\bcod\b|fish|prawn|steak|thigh|chicken|beef|pork|lamb|pudding/,"Meat & Fish"],
+    [/frozen|ready-made pizza/,"Frozen"],
+    [/seasoning|spice|paprika|masala|ras el hanout|cardamom|bay lea|fennel seed|tarragon|curry powder|cumin|black pepper|chilli flakes|thyme|oregano|rosemary|cinnamon|granules|herbes|salt|jerk/,"Spices & Seasonings"],
+    [/brioche|\bbuns?\b|bread|tortilla|wrap|mayo|sugar|gochujang|kecap|miso|caper|olive|hoisin|teriyaki|udon|stock|bicarbonate|cornflour|flour|breadcrumb|crispy onion|sauce|soy|oil\b|ketjap|sriracha|relish|puree|purée|miso|paste|vinegar|rice wine|glaze|tinned|tin\b|passata|kidney|chickpea|bean|coconut|pineapple|sweetcorn|pasta|penne|fusilli|spaghetti|macaroni|rigatoni|linguine|tagliatelle|fettuccine|orzo|gnocchi|rice\b|basmati|arborio|paella|noodle|sun-dried|chopped tomato/,"Cupboard & Baking"],
+    [/sirloin|rump|nduja|haddock|basa|mince|sausage|bacon|\bham\b|chorizo|pepperoni|salmon|\bcod\b|fish|prawn|steak|thigh|chicken|beef|pork|lamb|pudding/,"Meat & Fish"],
     [/milk|egg|cream|cheese|cheddar|parmesan|mozzarella|feta|butter|yoghurt|yogurt|fraiche|soured|natural/,"Dairy & Eggs"],
-    [/banana|apple|clementine|grape|strawberr|blueberr|onion|garlic|pepper|potato|tomato|carrot|leek|cucumber|lettuce|spinach|mushroom|\bpea|broccoli|pak choi|avocado|lime|lemon|chilli|ginger|courgette|salad|coriander|parsley|basil|mint|dill|bunch/,"Fruit & Veg"]
+    [/sugar snap|mangetout|cabbage|banana|apple|clementine|grape|strawberr|blueberr|onion|garlic|pepper|potato|tomato|carrot|leek|cucumber|lettuce|spinach|mushroom|\bpea|broccoli|pak choi|avocado|lime|lemon|chilli|ginger|courgette|salad|coriander|parsley|basil|mint|dill|bunch/,"Fruit & Veg"]
   ];
   const r=rules.find(([re])=>re.test(n));
   return r?r[1]:"Other";
@@ -1439,33 +1788,6 @@ function weekLabel(k){
   return 'w/c '+String(m.getDate()).padStart(2,'0')+'/'+String(m.getMonth()+1).padStart(2,'0');
 }
 function planFor(k){ return k===(S.weekKey||'this')?S.plan:((S.weekPlans||{})[k]||{}); }
-function vShopOne(WK){
-  const conv={tbsp:15,tsp:5};
-  const list=shopping(planFor(WK),priorPlans(WK));
-  const sorted=[...list].sort((a,b)=>SECTIONS.indexOf(sectionFor(a.name))-SECTIONS.indexOf(sectionFor(b.name)));
-  let lastSec="";
-  const listRows=sorted.map(x=>{
-    const sec=sectionFor(x.name);
-    const head=sec!==lastSec?`<tr class="sec"><td colspan="7">${sec}</td></tr>`:"";
-    lastSec=sec;
-    const b=bandFor(x.name,x.buy,x.unit);
-    let q=x.buy, u=x.unit;
-    if(b){
-      if(conv[normU(x.unit)]) q=+(b.packs*b.pack/conv[normU(x.unit)]).toFixed(2);
-      else if(normU(b.unitName)===normU(x.unit)) q=b.packs*b.pack;
-    }
-    const dk=normN(x.name)+"|"+normU(x.unit);
-    return head+`<tr class="${S.bought&&S.bought[dk]?'done':''}">
-      <td>${esc(x.name)}</td><td>${x.qty} ${esc(x.unit)}</td><td>${x.have} ${esc(x.unit)}</td>
-      <td><strong>${x.buy} ${esc(x.unit)}</strong></td><td>${costCell(x)}</td>
-      <td><input type="number" step="0.01" min="0" placeholder="£ paid" data-a="actual" data-name="${esc(x.name)}" data-unit="${esc(x.unit)}" data-buy="${x.buy}" style="width:90px"></td>
-      <td><button class="s" data-a="shop-bought" data-name="${esc(x.name)}" data-unit="${esc(u)}" data-buy="${q}" data-key="${dk}">Bought</button> <span class="note">adds ${q} ${esc(u)}</span></td></tr>`;
-  }).join("");
-  return `<div class="card shop"><h2>Shopping · ${weekLabel(WK)}${(S.shopDone||{})[WK]?'<span class="ok"> Shop done '+esc(S.shopDone[WK])+'</span>':''}</h2>
-    <table><thead><tr><th>Item</th><th>Needed</th><th>In stock</th><th>To buy</th><th>Est. cost (shelf price)</th><th>Actual paid (£)</th><th></th></tr></thead>
-    <tbody>${listRows||'<tr><td colspan="7" class="muted">Nothing to buy. Your stock covers the plan, or no dinners are planned.</td></tr>'}</tbody></table>
-    <p class="row"><strong>Estimated shop: ${totalBand(list.filter(x=>x.buy>0))}</strong>${(S.shopDone||{})[WK]?'':' <button class="b" data-a="shop-all" data-week="'+WK+'">Shop done for '+weekLabel(WK)+'</button>'}</p><p class="note">“Bought” adds the whole pack to stock, so anything left over stays in stock for later meals. Anything marked low is topped up to one spare pack. Prices are rough Tesco-style estimates, not live shelf prices. Type what you paid in Actual paid (for the whole line) and future estimates for that item use your price. Items with no price show as pantry or not priced.</p></div>`;
-}
 
 function vBudget(){
   const meals=Math.max(1,Number(S.box.meals)||1);
@@ -1802,7 +2124,7 @@ function fixNoPak(){
   Object.values(S.weekPlans||{}).forEach(clean);
   S.noPak=true;
 }
-const MEAT_RE=/chicken|beef|pork|lamb|sausage|bacon|chorizo|prawn|salmon|\bcod\b|fish|tuna|mince|steak|pancetta|lardon|salami|pepperoni|anchov|haddock|pollock|sea bass|mackerel|kofta|turkey|duck|gammon|meatball|hake|trout|squid|mussel|scallop|crab|lobster/i;
+const MEAT_RE=/sirloin|rump|ribeye|rib-eye|brisket|chicken|beef|pork|lamb|sausage|bacon|chorizo|prawn|salmon|\bcod\b|fish|tuna|mince|steak|pancetta|lardon|salami|pepperoni|anchov|haddock|pollock|sea bass|mackerel|kofta|turkey|duck|gammon|meatball|hake|trout|squid|mussel|scallop|crab|lobster/i;
 function isMeatFish(r){
   return (r.ingredients||[]).some(i=>{ const n=i.name||''; return MEAT_RE.test(n)&&!/stock|sauce|paste|seasoning|cube|relish/i.test(n); });
 }
@@ -1845,7 +2167,7 @@ function generateWeek(){
     ...Object.values(S.plan||{}).map(p=>p&&p.recipeId),
     ...Object.values(S.weekPlans||{}).flatMap(pl=>Object.values(pl||{}).map(p=>p&&p.recipeId))
   ].filter(Boolean));
-  const basePool=S.recipes.filter(r=>!used.has(r.id)&&!(r.carb==="Bread"&&isSandwich(r))&&!FIXED_NAMES.includes(r.name)&&!isReadyMeal(r)&&!isExcluded(r)&&!(r.ingredients||[]).some(i=>/leek|\bham\b|pak choi/i.test(i.name)));
+  const basePool=S.recipes.filter(r=>!used.has(r.id)&&!ruleBreaks(r).length&&!(r.carb==="Bread"&&isSandwich(r))&&!FIXED_NAMES.includes(r.name)&&!isReadyMeal(r)&&!isExcluded(r)&&!(r.ingredients||[]).some(i=>/leek|\bham\b|pak choi/i.test(i.name)));
   const freshPool=basePool.filter(r=>!recent.has(r.id));
   const pool=shuffle(freshPool.length>=open.length?freshPool:basePool);
   if(!pool.length){ note("Add some recipes first."); return; }
@@ -2245,26 +2567,199 @@ function totalBand(list){
   list.forEach(x=>{ const b=bandFor(x.name,x.buy,x.unit); if(b){ lo+=b.low; hi+=b.high; n++; } });
   return `${gbp(lo)} to ${gbp(hi)} (${n} of ${list.length} items priced)`;
 }
-const V={stock:vStock,house:vHouse,recipes:vRecipes,budget:vBudget,weekly:()=>weekView(),shop:()=>{ const cur=S.weekKey||'w0'; const chips=['w0','w1','w2','w3'].map(w=>`<button class="${w===cur?'b':'s'}" data-a="week-pick" data-week="${w}">${weekLabel(w)}</button>`).join(' '); return `<div class="card"><p class="row">${chips}</p></div>${vShop()}`; }};
-function weekView(){
-  const cur=S.weekKey||'w0';
-  const chips=['w0','w1','w2','w3'].map(w=>`<button class="${w===cur?'b':'s'}" data-a="week-pick" data-week="${w}">${weekLabel(w)}</button>`).join(' ');
-  return `<div class="card"><p class="row">${chips}</p></div><div class="week-view">${vPlan()}${vShop()}</div>`;
+
+/* ================= UI v2 ================= */
+const CARB_STYLE={Pasta:["#f2c94c","pot"],Rice:["#9cc3ad","bowl"],Potato:["#e3a26f","pan"],Noodles:["#e08a5b","bowl"],Wrap:["#d9b77e","plate"],Bread:["#d9b77e","plate"]};
+const WEEK_KEYS=['w0','w1','w2','w3'];
+const FIXED_DAYS={Fri:"Chicken nuggets and chips",Sat:"Pizza night"};
+const recipeById=id=>S.recipes.find(x=>x.id===id);
+function thumb(r,cls){ const [c,i]=CARB_STYLE[r&&r.carb]||["#cfd8cf","spoon"]; return `<div class="thumb ${cls||''}" style="--c:${c}">${iconSvg(i)}</div>`; }
+function rMeta(r){
+  const per=r.servings>0?r.cost/r.servings:0;
+  return `<span class="chip">${(Number(r.prep)||0)+(Number(r.cook)||0)} min</span><span class="chip">${esc(r.carb||'')}</span>${/air/i.test(r.method||'')?'<span class="chip">Air fryer</span>':''}<span class="chip">${gbp(per)} a head</span>`;
 }
+function weekStart(k){ const t=new Date(); const dow=(t.getDay()+6)%7; return new Date(t.getFullYear(),t.getMonth(),t.getDate()-dow+7*(parseInt(String(k).replace(/\D/g,''),10)||0)); }
+function weekName(k){ return {w0:"This week",w1:"Next week"}[k]||("In "+String(k).replace(/\D/g,'')+" weeks"); }
+function weekTabs(){
+  const cur=S.weekKey||'w0';
+  return `<div class="wtabs">${WEEK_KEYS.map(w=>`<button class="${w===cur?'on':''}" data-a="week-pick" data-week="${w}"><b>${weekName(w)}</b><span>${weekLabel(w)}</span></button>`).join("")}</div>`;
+}
+function plannedRecipes(PL){ return DAYS.map(d=>recipeById(((PL||S.plan)[d]||{}).recipeId)).filter(Boolean); }
+
+/* ---- Plan ---- */
+function vPlan(){
+  const wk=S.weekKey||'w0', ws=weekStart(wk);
+  const list=shopping(planFor(wk),priorPlans(wk));
+  const rs=plannedRecipes();
+  const total=rs.reduce((a,r)=>a+(Number(r.cost)||0),0);
+  const days=DAYS.map((d,i)=>{
+    const p=S.plan[d]||{}, r=recipeById(p.recipeId);
+    const dt=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i);
+    const fixed=FIXED_DAYS[d]&&r&&r.name===FIXED_DAYS[d];
+    const main=r?`<button class="dmain" data-a="open-recipe" data-id="${r.id}">${thumb(r)}<span class="dtext"><span class="dtitle">${esc(r.name)}</span><span class="meta">${rMeta(r)}</span></span></button>`
+                :`<button class="dmain dempty" data-a="pick-day" data-day="${d}"><span class="plus">+</span><span class="dtext"><span class="dtitle">Choose a dinner</span><span class="meta muted">or press Swap for a random one</span></span></button>`;
+    const acts=p.cooked?`<span class="done-pill">✓ Cooked</span>`:`
+      ${fixed?`<span class="fixed-pill" title="Always ${d==='Fri'?'nuggets on Friday':'pizza on Saturday'}">${d==='Fri'?'Nugget Friday':'Pizza Saturday'}</span>`:`<button class="ib" data-a="plan-swap" data-day="${d}" title="Swap for another random dinner">⟳<span>Swap</span></button>`}
+      <button class="ib" data-a="pick-day" data-day="${d}" title="Pick a dinner">☰<span>Pick</span></button>
+      ${r?`<button class="ib" data-a="plan-cook" data-day="${d}" title="Mark cooked and take it out of stock">✓<span>Cooked</span></button><button class="ib x" data-a="plan-unset" data-day="${d}" title="Clear this day">×</button>`:''}`;
+    return `<div class="day${r?'':' empty'}${p.cooked?' cooked':''}"><div class="dname"><b>${d}</b><span>${dt.getDate()}</span></div>${main}<div class="dacts">${acts}</div></div>`;
+  }).join("");
+  return `${weekTabs()}
+  <section class="hero">
+    <div><p class="kick">${weekName(wk)} · w/c ${ws.toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</p>
+      <h2>${rs.length?`${rs.length} dinner${rs.length===1?'':'s'} planned`:'Nothing planned yet'}</h2>
+      <p class="hero-stats"><span><b>${gbp(total)}</b> recipe cost</span><span><b>${list.length}</b> things to buy</span><span><b>${totalBand(list).replace(/ \(.*/,'')}</b> est. shop</span></p></div>
+    <div class="hero-btns"><button class="b big-b" data-a="plan-generate">${rs.length?'Fill empty days':'Plan my week'}</button>
+      <button class="s" data-tab="shop">Shopping list →</button>
+      <button class="s" data-a="plan-confirm">Print menu</button>
+      ${rs.length?'<button class="d" data-a="plan-clear">Clear week</button>':''}</div>
+  </section>
+  <div class="days">${days}</div>
+  <p class="note center">Friday is nuggets, Saturday is pizza. Swap picks a dinner that fits your rules, hasn't been eaten in the last three weeks, and keeps carbs varied.</p>`;
+}
+function swapDay(d){
+  const wkIds=new Set(DAYS.filter(x=>x!==d).map(x=>(S.plan[x]||{}).recipeId).filter(Boolean));
+  const carbs={}; DAYS.filter(x=>x!==d).forEach(x=>{ const r=recipeById((S.plan[x]||{}).recipeId); if(r) carbs[r.carb]=(carbs[r.carb]||0)+1; });
+  const cutoff=new Date(Date.now()-21*864e5).toISOString().slice(0,10);
+  const recent=new Set([...(S.history||[]),...(S.recentPicks||[])].filter(h=>h.date>=cutoff).map(h=>h.recipeId));
+  const cur=(S.plan[d]||{}).recipeId;
+  const ok=S.recipes.filter(r=>r.id!==cur&&!wkIds.has(r.id)&&!ruleBreaks(r).length&&!FIXED_NAMES.includes(r.name)&&!isReadyMeal(r)&&!isExcluded(r)&&!(r.carb==="Bread"&&isSandwich(r)));
+  const tiers=[ok.filter(r=>!recent.has(r.id)&&(carbs[r.carb]||0)<2), ok.filter(r=>(carbs[r.carb]||0)<2), ok];
+  const pool=tiers.find(t=>t.length); if(!pool){ note("No other dinners fit your rules."); return; }
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  S.plan[d]={recipeId:pick.id,cooked:false};
+  S.recentPicks=(S.recentPicks||[]).concat([{recipeId:pick.id,date:new Date().toISOString().slice(0,10)}]);
+}
+
+/* ---- Recipes ---- */
+function vRecipes(){
+  if(reviewing) return vReview();
+  const sorted=[...S.recipes].sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  const carbsList=[...new Set(S.recipes.map(r=>r.carb).filter(Boolean))].sort();
+  const cards=sorted.map(r=>{
+    const hay=esc(norm(r.name+' '+(r.carb||'')+' '+(r.ingredients||[]).map(i=>i.name).join(' ')));
+    return `<button class="rc rcard" data-a="open-recipe" data-id="${r.id}" data-hay="${hay}" data-carb="${esc(r.carb||'')}">${thumb(r,'big')}<span class="rc-body"><span class="rc-name">${esc(r.name)}</span><span class="meta">${rMeta(r)}</span></span></button>`;
+  }).join("");
+  const unsorted=S.recipes.filter(r=>!(S.keptRecipes||[]).includes(normN(r.name))).length;
+  const bin=S.recipeBin||[];
+  return `<div class="rtop">
+    <div class="search"><input id="rq" type="search" placeholder="Search ${S.recipes.length} recipes or an ingredient…" value="${esc(recipeQuery)}"></div>
+    <div class="carbs">${['',...carbsList].map(c=>`<button class="pill${c===recipeCarb?' on':''}" data-a="rcarb" data-carb="${esc(c)}">${c?esc(c):'All'}</button>`).join("")}</div>
+    <div class="rbar"><span class="muted" id="rcount"></span><span><button class="d" id="rdelshown" data-a="rec-del-shown" style="display:none"></button>
+      <button class="s" data-a="rv-start">${unsorted&&unsorted<S.recipes.length?'Carry on sorting':'Sort through recipes'}</button></span></div>
+  </div>
+  <div class="rgrid" id="rgrid">${cards||'<p class="muted">No recipes yet.</p>'}</div>
+  <details class="card fold"><summary>Add your own recipe</summary>
+    <div class="form">
+      <label>Name<input id="rn" placeholder="e.g. Smoky chicken rice"></label>
+      <div class="form-row"><label>Serves<input id="rs" type="number" min="1" value="4"></label><label>Cost £<input id="rc" type="number" min="0" step="0.01"></label><label>Prep min<input id="rp" type="number" min="0"></label><label>Cook min<input id="rk" type="number" min="0"></label></div>
+      <label>Ingredients, one per line: name, quantity, unit<textarea id="ri" placeholder="Rice, 300, g&#10;Chicken thighs, 500, g"></textarea></label>
+      <button class="b" data-a="rec-add">Save recipe</button>
+    </div></details>
+  ${bin.length?`<details class="card fold"><summary>Removed recipes (${bin.length})</summary><p class="note">These stay out of your library and the random week. Bring any back if you change your mind.</p><ul class="ing">${bin.map((r,i)=>`<li><span>${esc(r.name)}${r.removedWhy?`<div class="note">${esc(r.removedWhy)}</div>`:""}</span><span><button class="s" data-a="rec-restore" data-i="${i}">Bring back</button></span></li>`).join("")}</ul><p><button class="d" data-a="rec-restore-all">Bring them all back</button></p></details>`:''}
+  <details class="card fold"><summary>Starter recipes</summary><p class="note">Adds any built-in dinners you don't already have, apart from ones you removed.</p><button class="s" data-a="rec-starter">Add starter recipes</button></details>`;
+}
+
+/* ---- Modals ---- */
+function vModal(){
+  if(!modal) return "";
+  let inner="";
+  if(modal.type==="recipe"){
+    const r=recipeById(modal.id); if(!r){ modal=null; return ""; }
+    const steps=(r.steps||[]).length?`<h3>Method</h3><ol class="steps">${r.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:'';
+    const onDays=DAYS.filter(d=>(S.plan[d]||{}).recipeId===r.id);
+    inner=`<div class="m-head" style="--c:${(CARB_STYLE[r.carb]||['#cfd8cf'])[0]}">${thumb(r,'hero')}<button class="m-x" data-a="modal-close" aria-label="Close">×</button></div>
+      <div class="m-body"><p class="kick">${esc(r.method||'')} · serves ${r.servings||4}${r.nut?' · '+esc(r.nut):''}</p><h2>${esc(r.name)}</h2><p class="meta">${rMeta(r)}<span class="chip">${gbp(r.cost)} total</span></p>
+      <div class="m-cols"><div><h3>Ingredients</h3><ul class="ing">${r.ingredients.map(i=>`<li><span>${esc(i.name)}</span><span>${i.qty} ${esc(i.unit)}</span></li>`).join("")}</ul></div><div>${steps}</div></div>
+      <div class="m-plan"><h3>${onDays.length?`On the plan for ${onDays.join(', ')}`:`Put it on ${weekName(S.weekKey||'w0').toLowerCase()}`}</h3><div class="daypick">${DAYS.map(d=>{ const o=recipeById((S.plan[d]||{}).recipeId); return `<button class="${onDays.includes(d)?'on':''}" data-a="plan-put" data-day="${d}" data-id="${r.id}" title="${o?'Replaces '+esc(o.name):'Empty'}"><b>${d}</b><span>${o?(o.id===r.id?'✓':'swap'):'free'}</span></button>`; }).join("")}</div></div>
+      <p class="m-foot"><button class="d" data-a="rec-del" data-id="${r.id}">Remove from my recipes</button></p></div>`;
+  }else if(modal.type==="pick"){
+    const d=modal.day;
+    const ok=[...S.recipes].filter(r=>!ruleBreaks(r).length||r.allowed).sort((a,b)=>a.name.localeCompare(b.name));
+    inner=`<div class="m-body"><button class="m-x dark" data-a="modal-close" aria-label="Close">×</button><p class="kick">${weekName(S.weekKey||'w0')}</p><h2>Dinner for ${FULL_DAYS[DAYS.indexOf(d)]}</h2>
+      <input id="pq" type="search" placeholder="Search…" autocomplete="off">
+      <div class="plist" id="plist">${ok.map(r=>`<button class="prow" data-a="pick-set" data-day="${d}" data-id="${r.id}" data-hay="${esc(norm(r.name+' '+(r.carb||'')+' '+(r.ingredients||[]).map(i=>i.name).join(' ')))}">${thumb(r,'sm')}<span><span class="dtitle">${esc(r.name)}</span><span class="meta">${rMeta(r)}</span></span></button>`).join("")}</div></div>`;
+  }
+  return `<div class="backdrop" data-a="modal-close"><div class="sheet" role="dialog" aria-modal="true">${inner}</div></div>`;
+}
+
+/* ---- Shopping ---- */
+function vShopOne(WK){
+  const conv={tbsp:15,tsp:5};
+  const list=shopping(planFor(WK),priorPlans(WK));
+  const ticked=Object.keys(S.bought||{}).length;
+  const groups={};
+  list.forEach(x=>{ (groups[sectionFor(x.name)]=groups[sectionFor(x.name)]||[]).push(x); });
+  const secs=SECTIONS.filter(s=>groups[s]).map(sec=>`<section class="aisle"><h3>${sec}<span>${groups[sec].length}</span></h3>${groups[sec].map(x=>{
+    const b=bandFor(x.name,x.buy,x.unit);
+    let q=x.buy;
+    if(b){ if(conv[normU(x.unit)]) q=+(b.packs*b.pack/conv[normU(x.unit)]).toFixed(2); else if(normU(b.unitName)===normU(x.unit)) q=b.packs*b.pack; }
+    const dk=normN(x.name)+"|"+normU(x.unit);
+    const price=b?(b.low===b.high?gbp(b.low):`${gbp(b.low)}–${gbp(b.high)}`):'';
+    return `<div class="si"><button class="tick" data-a="shop-bought" data-name="${esc(x.name)}" data-unit="${esc(x.unit)}" data-buy="${q}" data-key="${dk}" title="Bought: adds ${q} ${esc(x.unit)} to stock" aria-label="Mark ${esc(x.name)} bought"></button>
+      <div class="si-main"><div class="si-name">${esc(x.name)}</div><div class="si-sub">${b?`${b.packs} × ${b.pack} ${esc(b.unitName)} pack`:'no price yet'}${x.have?` · you have ${x.have} ${esc(x.unit)}`:''}</div></div>
+      <div class="si-qty">${x.buy} ${esc(x.unit)}</div>
+      <div class="si-price">${price||'<span class="muted">—</span>'}<input type="number" step="0.01" min="0" placeholder="£ paid" data-a="actual" data-name="${esc(x.name)}" data-unit="${esc(x.unit)}" data-buy="${x.buy}" title="What you actually paid for this line. Future estimates use it."></div></div>`;
+  }).join("")}</section>`).join("");
+  const done=(S.shopDone||{})[WK];
+  return `<section class="hero">
+    <div><p class="kick">Shopping · ${weekName(WK)} · w/c ${weekStart(WK).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</p>
+      <h2>${list.length?`${list.length} thing${list.length===1?'':'s'} to buy`:'Nothing to buy'}</h2>
+      <p class="hero-stats"><span><b>${totalBand(list).replace(/ \(.*/,'')}</b> estimated at shelf price</span>${ticked?`<span><b>${ticked}</b> ticked off</span>`:''}</p></div>
+    <div class="hero-btns">${done?`<span class="done-pill">✓ Shop done ${esc(done)}</span>`:(list.length?`<button class="b big-b" data-a="shop-all" data-week="${WK}">Shop done</button>`:'')}</div>
+  </section>
+  ${list.length?secs:'<div class="card empty-state"><p>Your stock covers the plan, or no dinners are planned for this week.</p><button class="s" data-tab="weekly">Go to the plan</button></div>'}
+  <p class="note center">Tick an item when it's in the trolley: the whole pack goes into stock. Type what you paid to make future estimates match your shop.</p>`;
+}
+
+const V={stock:vStock,house:vHouse,recipes:vRecipes,budget:vBudget,weekly:vPlan,shop:()=>weekTabs()+vShop()};
 
 function render(){
   if(/^w\d$/.test(tab)&&S.weekKey!==tab) switchWeek(tab);
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   document.getElementById("view").innerHTML=V[tab]();
+  const m=document.getElementById("modal"); const had=!!m.innerHTML;
+  m.innerHTML=vModal(); document.body.classList.toggle("modal-open",!!modal);
+  if(modal&&modal.type==="pick"&&!had){ const q=document.getElementById("pq"); if(q&&matchMedia("(hover:hover)").matches) q.focus(); }
+  filterRecipes();
   paintStatus();
 }
+let toastTimer=null;
+function toast(msg){
+  const el=document.getElementById("toast"); if(!el||!msg) return;
+  el.textContent=msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),3200);
+}
+
 function paintStatus(){ document.getElementById("status").textContent=status; }
+function filterRecipes(){
+  const g=document.getElementById("rgrid"); if(!g) return;
+  const words=norm(recipeQuery).split(/\s+/).filter(Boolean);
+  let n=0; const cards=g.querySelectorAll(".rcard");
+  cards.forEach(c=>{ const ok=words.every(w=>c.dataset.hay.includes(w))&&(!recipeCarb||c.dataset.carb===recipeCarb); c.style.display=ok?"":"none"; if(ok) n++; });
+  const el=document.getElementById("rcount"); if(el) el.textContent=n===cards.length?`${n} recipes`:`${n} of ${cards.length} recipes`;
+  const bd=document.getElementById("rdelshown"); if(bd){ const on=(words.length||recipeCarb)&&n>0; bd.style.display=on?"":"none"; bd.textContent=`Remove these ${n}`; }
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&modal){ modal=null; render(); return; }
+  if(!reviewing||tab!=="recipes"||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const k={ArrowLeft:"rv-no",ArrowRight:"rv-yes"}[e.key]; if(!k) return;
+  const btn=document.querySelector(`[data-a=${k}]`); if(btn){ e.preventDefault(); btn.click(); }
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="rq"){ recipeQuery=e.target.value; filterRecipes(); }
+  if(e.target.id==="pq"){ const w=norm(e.target.value).split(/\s+/).filter(Boolean); document.querySelectorAll("#plist .prow").forEach(b=>{ b.style.display=w.every(x=>b.dataset.hay.includes(x))?"":"none"; }); }
+});
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab],[data-a]");
   if(!t) return;
-  if(t.dataset.tab){ tab=t.dataset.tab; render(); return; }
+  if(t.dataset.tab){ tab=t.dataset.tab; reviewing=false; modal=null; render(); window.scrollTo(0,0); return; }
   const a=t.dataset.a, id=t.dataset.id;
+  if(a==="modal-close"){ if(t.classList.contains("backdrop")&&e.target!==t) return; modal=null; render(); return; }
+  if(a==="open-recipe"){ modal={type:"recipe",id}; render(); return; }
+  if(a==="pick-day"){ modal={type:"pick",day:t.dataset.day}; render(); return; }
+  if(a==="rcarb"){ recipeCarb=t.dataset.carb||""; document.querySelectorAll(".carbs .pill").forEach(b=>b.classList.toggle("on",b===t)); filterRecipes(); return; }
   switch(a){
     case "stock-inc":
     case "stock-dec": {
@@ -2295,15 +2790,67 @@ document.addEventListener("click",e=>{
       break;
     }
     case "rec-del": {
-      S.recipes=S.recipes.filter(x=>x.id!==id);
-      Object.keys(S.plan).forEach(d=>{ if(S.plan[d]&&S.plan[d].recipeId===id) delete S.plan[d]; });
+      const r=S.recipes.find(x=>x.id===id);
+      if(r&&!confirm(`Remove ${r.name} from your recipes? You can bring it back later.`)) return;
+      binRecipes([id]); modal=null;
+      if(r) note(`Removed ${r.name}. It won't come back unless you restore it.`);
       break;
     }
-    case "plan-cook": cook(t.dataset.day); break;
+    case "rec-del-shown": {
+      const ids=[...document.querySelectorAll("#rgrid .rcard")].filter(c=>c.style.display!=="none").map(c=>c.dataset.id);
+      if(!ids.length) return;
+      if(!confirm(`Remove all ${ids.length} recipes shown? You can restore them from the bottom of this page.`)) return;
+      binRecipes(ids);
+      note(`Removed ${ids.length} recipe${ids.length===1?'':'s'}.`);
+      recipeQuery=""; recipeCarb="";
+      break;
+    }
+    case "rv-start": reviewing=true; if(!S.recipes.some(r=>!(S.keptRecipes||[]).includes(normN(r.name)))) S.keptRecipes=[]; break;
+    case "rv-stop": reviewing=false; break;
+    case "rv-reset": S.keptRecipes=[]; S.lastReview=null; break;
+    case "rv-yes": {
+      const r=S.recipes.find(x=>x.id===id); if(!r) return;
+      S.keptRecipes=S.keptRecipes||[]; S.keptRecipes.push(normN(r.name)); S.lastReview={kind:"keep",name:r.name};
+      break;
+    }
+    case "rv-no": {
+      const r=S.recipes.find(x=>x.id===id); if(!r) return;
+      binRecipes([id]); S.lastReview={kind:"remove",name:r.name};
+      break;
+    }
+    case "rv-undo": {
+      const L=S.lastReview; if(!L) return;
+      if(L.kind==="keep") S.keptRecipes=(S.keptRecipes||[]).filter(n=>n!==normN(L.name));
+      else { const i=(S.recipeBin||[]).findIndex(b=>normN(b.name)===normN(L.name)); if(i>=0){ const r=S.recipeBin.splice(i,1)[0]; S.recipes.push(r); } }
+      S.lastReview=null;
+      break;
+    }
+    case "rec-restore": {
+      const i=+t.dataset.i, r=(S.recipeBin||[])[i]; if(!r) return;
+      S.recipeBin.splice(i,1); r.allowed=true; delete r.removedWhy;
+      if(!S.recipes.some(x=>normN(x.name)===normN(r.name))) S.recipes.push(r);
+      note(`Restored ${r.name}.`);
+      break;
+    }
+    case "rec-restore-all": {
+      (S.recipeBin||[]).forEach(r=>{ r.allowed=true; delete r.removedWhy; if(!S.recipes.some(x=>normN(x.name)===normN(r.name))) S.recipes.push(r); });
+      S.recipeBin=[];
+      break;
+    }
+    case "plan-cook": { const r=recipeById((S.plan[t.dataset.day]||{}).recipeId); cook(t.dataset.day); if(r) note(`${r.name} marked cooked. Ingredients taken out of stock.`); break; }
+    case "plan-swap": swapDay(t.dataset.day); break;
+    case "plan-unset": delete S.plan[t.dataset.day]; break;
+    case "pick-set": S.plan[t.dataset.day]={recipeId:id,cooked:false}; modal=null; break;
+    case "plan-put": {
+      const d=t.dataset.day;
+      if((S.plan[d]||{}).recipeId===id) delete S.plan[d]; else { S.plan[d]={recipeId:id,cooked:false}; note(`Added to ${FULL_DAYS[DAYS.indexOf(d)]}.`); }
+      break;
+    }
     case "rec-starter": {
       let added=0;
+      const bin=binNames();
       STARTER.forEach(x=>{
-        if(!S.recipes.some(r=>norm(r.name)===norm(x.name))){
+        if(!bin.has(normN(x.name))&&!S.recipes.some(r=>norm(r.name)===norm(x.name))){
           S.recipes.push({...x,id:uid0(),ingredients:x.ingredients.map(i=>({...i}))}); added++;
         }
       });
@@ -2315,7 +2862,7 @@ document.addEventListener("click",e=>{
     case "week-pick": switchWeek(t.dataset.week); break;
     case "week-this": switchWeek('this'); break;
     case "week-next": switchWeek('next'); break;
-    case "plan-clear": S.plan={}; break;
+    case "plan-clear": if(!confirm("Clear every dinner from this week? Cooked days are kept.")) return; Object.keys(S.plan).forEach(d=>{ if(!S.plan[d].cooked) delete S.plan[d]; }); break;
     case "shop-all": {
       S.bought=S.bought||{}; S.boughtMeta=S.boughtMeta||{}; S.stock=S.stock||[];
       shopping(planFor(t.dataset.week),priorPlans(t.dataset.week)).forEach(x=>{
@@ -2328,7 +2875,7 @@ document.addEventListener("click",e=>{
       S.shopDone=S.shopDone||{}; S.shopDone[t.dataset.week]=new Date().toLocaleDateString('en-GB');
       break;
     }
-    case "shop-bought": {
+    case "shop-bought": { note(`${t.dataset.name} ticked off. Added to stock.`);
       S.bought=S.bought||{}; S.bought[t.dataset.key]=true; S.boughtMeta=S.boughtMeta||{}; S.boughtMeta[t.dataset.key]={name:t.dataset.name,unit:t.dataset.unit};
       const name=t.dataset.name, unit=t.dataset.unit, q=+t.dataset.buy||0;
       const s=S.stock.find(x=>norm(x.name)===norm(name)&&norm(x.unit)===norm(unit));
@@ -2342,6 +2889,8 @@ document.addEventListener("click",e=>{
 
 document.addEventListener("change",e=>{
   const t=e.target;
+  if(t.id==="rcarb"){ recipeCarb=t.value; filterRecipes(); return; }
+  if(t.id==="rq") return;
   if(t.id==="sn"){ const o=[...document.querySelectorAll("#ingr option")].find(x=>x.value===t.value); if(o&&o.dataset.unit) document.getElementById("su").value=o.dataset.unit; return; }
   if(t.dataset.a==="actual"){
     if(!S.actual) S.actual={};
